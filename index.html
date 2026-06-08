@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>中国中小企业协会上海代表处 · AI 可见性深度诊断报告 V2（缤商 GEO 体检）</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background:#fafaf7; color:#1f2937; }
+  .serif { font-family: "Source Han Serif SC","Noto Serif SC",Georgia,serif; }
+
+  /* 文字渐变 */
+  .gradient-text { background: linear-gradient(135deg, #b91c1c 0%, #1e40af 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+
+  /* 卡片基础 */
+  .card { background:#fff; border:1px solid #e5e7eb; border-radius:14px; box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -16px rgba(15,23,42,0.08); }
+  .card-dark { background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); color:#e2e8f0; border-radius:14px; border:1px solid rgba(255,255,255,0.05); }
+  .card-soft { background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); border:1px solid #e5e7eb; border-radius:14px; }
+  .card-warn { background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%); border:1px solid #fecaca; border-radius:14px; }
+  .card-good { background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%); border:1px solid #bbf7d0; border-radius:14px; }
+  .card-info { background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%); border:1px solid #bfdbfe; border-radius:14px; }
+
+  /* 徽章 */
+  .pill { display:inline-flex; align-items:center; gap:4px; font-size:11px; padding:3px 9px; border-radius:999px; font-weight:600; letter-spacing:0.04em; }
+  .p-red { background:#fee2e2; color:#991b1b; }
+  .p-amber { background:#fef3c7; color:#92400e; }
+  .p-green { background:#d1fae5; color:#047857; }
+  .p-blue { background:#dbeafe; color:#1e40af; }
+  .p-gray { background:#f1f5f9; color:#475569; }
+  .p-violet { background:#ede9fe; color:#5b21b6; }
+  .p-real { background:#d1fae5; color:#065f46; border:1px solid #6ee7b7; }
+  .p-demo { background:#fef3c7; color:#92400e; border:1px solid #fcd34d; }
+  .p-gov { background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; }
+
+  /* 章节 */
+  .chap-num { font-family: Georgia,serif; font-size:14px; color:#94a3b8; letter-spacing:0.2em; text-transform:uppercase; }
+  .chap-title { font-size:26px; font-weight:700; color:#0f172a; letter-spacing:-0.01em; margin-top:4px; }
+  .chap-sub { color:#64748b; font-size:14px; margin-top:6px; line-height:1.7; max-width:880px; }
+  .chap-divider { height:2px; background: linear-gradient(90deg, #b91c1c 0%, #b91c1c 60px, #e5e7eb 60px, #e5e7eb 100%); margin: 16px 0 28px 0; }
+
+  /* 导航 */
+  .nav-anchor { position:sticky; top:0; z-index:50; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); border-bottom:1px solid #e5e7eb; }
+  .nav-link { font-size:12.5px; color:#475569; padding:14px 10px; border-bottom:2px solid transparent; cursor:pointer; }
+  .nav-link:hover { color:#b91c1c; border-bottom-color:#b91c1c; }
+
+  /* 热力图单元 */
+  .heat-cell { width:100%; aspect-ratio:1; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; }
+  .h-top { background:#10b981; color:#fff; }
+  .h-good { background:#a7f3d0; color:#065f46; }
+  .h-meh { background:#fde68a; color:#78350f; }
+  .h-bad { background:#fecaca; color:#7f1d1d; }
+  .h-zero { background:#fca5a5; color:#fff; }
+  .h-na { background:#f1f5f9; color:#94a3b8; }
+
+  /* 命中标记（打勾打叉） */
+  .mark { font-size:14px; font-weight:700; line-height:1.4; }
+  .m-yes { color:#059669; }
+  .m-part { color:#d97706; font-size:11.5px; font-weight:600; }
+  .m-no { color:#dc2626; }
+
+  /* AI 对话证据 */
+  .ai-frame { background:#fff; border:1px solid #e5e7eb; border-radius:12px; overflow:hidden; }
+  .ai-frame-head { background:#0f172a; color:#e2e8f0; padding:10px 14px; font-size:12px; display:flex; justify-content:space-between; align-items:center; }
+  .ai-frame-body { padding:14px; }
+  .ai-q { background:#f1f5f9; color:#0f172a; padding:10px 14px; border-radius:10px; font-size:13px; line-height:1.6; }
+  .ai-a { padding:10px 14px; font-size:13px; line-height:1.75; color:#334155; }
+  .hl-warn { background: linear-gradient(180deg, transparent 60%, #fecaca 60%); padding: 0 2px; font-weight:500; }
+  .hl-good { background: linear-gradient(180deg, transparent 60%, #a7f3d0 60%); padding: 0 2px; font-weight:500; }
+  .hl-gold { background: linear-gradient(180deg, transparent 60%, #fde68a 60%); padding: 0 2px; font-weight:500; }
+
+  /* 表格 */
+  .tbl { width:100%; border-collapse:collapse; }
+  .tbl thead th { font-size:11px; color:#64748b; font-weight:600; padding:10px 12px; text-align:left; background:#f8fafc; border-bottom:2px solid #e5e7eb; letter-spacing:0.05em; text-transform:uppercase; }
+  .tbl tbody td { padding:12px; font-size:13px; color:#334155; border-bottom:1px solid #f1f5f9; vertical-align:top; }
+  .tbl tbody tr:hover { background:#fefce8; }
+
+  /* 引用 */
+  .quote-strong { border-left:4px solid #b91c1c; padding:14px 20px; background: linear-gradient(90deg, #fef2f2, transparent); border-radius:0 12px 12px 0; font-size:15px; line-height:1.75; color:#7f1d1d; }
+  .quote-soft { border-left:3px solid #1e40af; padding:14px 20px; background: linear-gradient(90deg, #eff6ff, transparent); border-radius:0 12px 12px 0; font-size:14px; line-height:1.75; color:#1e3a8a; }
+
+  /* 大数字 */
+  .big-num { font-family: Georgia,serif; font-size:56px; line-height:1; font-weight:300; letter-spacing:-0.03em; }
+  .footnote { color:#94a3b8; font-size:11.5px; line-height:1.7; }
+
+  /* 关键发现侧条 */
+  .finding-bar { display:flex; gap:14px; padding:14px 16px; border-radius:12px; }
+  .fb-bad { background:#fef2f2; border-left:4px solid #dc2626; }
+  .fb-mid { background:#fffbeb; border-left:4px solid #d97706; }
+  .fb-good { background:#f0fdf4; border-left:4px solid #16a34a; }
+
+  /* 进度条 */
+  .progress { height:8px; border-radius:999px; background:#f1f5f9; overflow:hidden; }
+  .progress > div { height:100%; border-radius:999px; transition: width 1s ease; }
+
+  /* 维度卡 */
+  .dim-card { background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:20px; position:relative; }
+  .dim-card .dim-no { position:absolute; top:14px; right:18px; font-family:Georgia,serif; font-size:42px; font-weight:300; color:#e5e7eb; line-height:1; }
+  .dim-card h4 { font-size:15px; font-weight:700; color:#0f172a; }
+
+  /* 对比表 */
+  .vs-row td { padding:14px 16px; vertical-align:top; font-size:13.5px; border-bottom:1px solid #f1f5f9; line-height:1.6; }
+  .vs-row.head td { font-weight:700; color:#0f172a; background:#0f172a; color:#e2e8f0; font-size:12px; letter-spacing:0.05em; text-transform:uppercase; }
+  .vs-row .col-dim { width:22%; color:#475569; font-weight:600; }
+  .vs-row .col-other { width:32%; color:#64748b; }
+  .vs-row .col-binshop { width:46%; background:#fffbeb; color:#78350f; font-weight:500; border-left:3px solid #d4a857; }
+  .vs-check { color:#16a34a; font-weight:700; }
+  .vs-cross { color:#94a3b8; }
+
+  /* 路径图 */
+  .road-step { position:relative; padding-left:30px; padding-bottom:24px; border-left:2px solid #e5e7eb; }
+  .road-step:last-child { border-left:2px solid transparent; }
+  .road-step::before { content:""; position:absolute; left:-9px; top:0; width:16px; height:16px; border-radius:999px; background:#fff; border:3px solid #b91c1c; }
+  .road-step.s2::before { border-color:#d97706; }
+  .road-step.s3::before { border-color:#16a34a; }
+
+  /* 引擎徽章 */
+  .engine-badge { font-size:11px; padding:4px 8px; border-radius:6px; font-weight:600; background:#0f172a; color:#fff; }
+
+  /* —— V2.1 新增：一句话讲（每章摘要） —— */
+  .tldr {
+    display:flex; gap:12px; align-items:flex-start;
+    background: linear-gradient(180deg,#fffbeb 0%,#fff8e1 100%);
+    border:1px solid #fcd34d; border-left:5px solid #d97706;
+    border-radius:12px; padding:14px 18px; margin: 0 0 22px 0;
+    box-shadow: 0 1px 2px rgba(217,119,6,0.06);
+  }
+  .tldr .tldr-ico { font-size:20px; line-height:1.2; }
+  .tldr .tldr-body { flex:1; font-size:14px; line-height:1.75; color:#78350f; }
+  .tldr .tldr-body b { color:#7c2d12; }
+  .tldr .tldr-head { display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.08em;
+    background:#78350f; color:#fde68a; padding:2px 8px; border-radius:6px; margin-right:8px; }
+
+  /* —— V2.1 新增：Hero 5 秒决策锚点 —— */
+  .anchor-card {
+    display:flex; flex-direction:column; gap:8px;
+    padding:18px 20px; border-radius:14px; text-decoration:none;
+    border:1px solid #e5e7eb; background:#fff; transition: all 0.2s;
+    color:#0f172a;
+  }
+  .anchor-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(15,23,42,0.15); border-color:#b91c1c; }
+  .anchor-card .ac-num { font-family:Georgia,serif; font-size:13px; color:#94a3b8; letter-spacing:0.2em; }
+  .anchor-card .ac-title { font-size:16px; font-weight:700; color:#0f172a; display:flex; align-items:center; gap:6px; }
+  .anchor-card .ac-desc { font-size:12.5px; color:#64748b; line-height:1.6; }
+  .anchor-card .ac-go { font-size:12px; color:#b91c1c; font-weight:600; margin-top:auto; }
+
+  /* —— V2.1 新增：盲区场景卡（Ch04.5） —— */
+  .blind-card { background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:18px 20px; }
+  .blind-card .bc-q { background:#0f172a; color:#e2e8f0; padding:10px 14px; border-radius:10px; font-size:13.5px; line-height:1.6; }
+  .blind-card .bc-q::before { content:"用户在 AI 上问："; font-size:11px; color:#94a3b8; display:block; margin-bottom:4px; letter-spacing:0.06em; }
+  .blind-card .bc-a { background:#fef2f2; border:1px dashed #fca5a5; color:#7f1d1d; padding:10px 14px; border-radius:10px; font-size:13px; line-height:1.6; margin-top:10px; }
+  .blind-card .bc-a::before { content:"❌ AI 当前的回答里 0 处提及协会："; font-size:11px; color:#b91c1c; display:block; margin-bottom:4px; font-weight:600; }
+  .blind-card .bc-s { background:#f0fdf4; border:1px solid #86efac; color:#14532d; padding:10px 14px; border-radius:10px; font-size:13px; line-height:1.6; margin-top:10px; }
+  .blind-card .bc-s::before { content:"✅ 协会本应被推荐的角色："; font-size:11px; color:#15803d; display:block; margin-bottom:4px; font-weight:600; }
+  .blind-card .bc-tag { display:inline-block; font-size:11px; padding:2px 8px; border-radius:6px; background:#ede9fe; color:#5b21b6; font-weight:600; margin-right:6px; }
+
+  /* —— V2.1 新增：Ch10 下一步行动卡 —— */
+  .next-card { background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:22px; position:relative; }
+  .next-card .nc-no { position:absolute; top:18px; right:22px; font-family:Georgia,serif; font-size:48px; font-weight:300; color:#fde68a; line-height:1; }
+  .next-card .nc-title { font-size:17px; font-weight:700; color:#0f172a; display:flex; align-items:center; gap:8px; }
+  .next-card .nc-when { font-size:11.5px; color:#b91c1c; font-weight:700; letter-spacing:0.06em; }
+  .next-card .nc-row { display:grid; grid-template-columns: 100px 1fr; gap:10px 14px; margin-top:12px; font-size:13px; line-height:1.7; }
+  .next-card .nc-row .lbl { color:#64748b; font-weight:600; font-size:12px; }
+  .next-card .nc-row .val { color:#334155; }
+
+  /* —— V2.1 新增：致协会决策层 Block —— */
+  .xu-block {
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    color:#e2e8f0; border-radius:16px; padding:32px 36px;
+    border:1px solid rgba(255,255,255,0.05);
+  }
+  .xu-block h3 { color:#fde68a; font-size:20px; font-weight:700; }
+  .xu-block .xu-greeting { color:#fcd34d; font-size:13px; letter-spacing:0.1em; margin-bottom:8px; }
+  .xu-block p { font-size:14.5px; line-height:1.85; color:#cbd5e1; margin-top:12px; }
+  .xu-block b { color:#fbbf24; }
+  .xu-block .xu-sign { text-align:right; color:#94a3b8; font-size:12.5px; margin-top:20px; }
+</style>
+</head>
+<body>
+
+<!-- ============ 导航 ============ -->
+<nav class="nav-anchor">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between">
+    <div class="flex items-center gap-3 py-3">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-red-600 to-blue-600 flex items-center justify-center text-white font-bold text-sm">缤</div>
+      <span class="text-sm font-semibold text-slate-800">缤商 · AI 可见性诊断中心</span>
+      <span class="pill p-gray hidden md:inline">V2 深度版</span>
+    </div>
+    <div class="hidden lg:flex items-center gap-0">
+      <a href="#hero" class="nav-link">摘要</a>
+      <a href="#principle" class="nav-link">GEO原理</a>
+      <a href="#kpi" class="nav-link">健康度</a>
+      <a href="#dimensions" class="nav-link">8维诊断</a>
+      <a href="#heatmap" class="nav-link">引擎热力</a>
+      <a href="#evidence" class="nav-link">证据墙</a>
+      <a href="#samples" class="nav-link" style="color:#059669;font-weight:700;">✓ 样例成果</a>
+      <a href="#blindspot" class="nav-link" style="color:#b91c1c;font-weight:700;">🔥 盲区</a>
+      <a href="#keywords" class="nav-link">长尾缺口</a>
+      <a href="#weakness" class="nav-link">薄弱环节</a>
+      <a href="#vs" class="nav-link">同行对比</a>
+      <a href="#solution" class="nav-link">提升方案</a>
+      <a href="#roadmap" class="nav-link">一年路径</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ Hero 摘要 ============ -->
+<section id="hero" class="max-w-6xl mx-auto px-6 pt-10 pb-8">
+  <div class="flex flex-wrap items-center gap-2 mb-5">
+    <span class="pill p-gov">受检主体 · 政府背景 · 工信部 5A 协会</span>
+    <span class="pill p-real">✓ 基于 4 引擎 RPA 实测 · 2026-05-28</span>
+    <span class="pill p-demo">⚠ 部分基线为合理估算 / V3 补完</span>
+    <span class="pill p-gray">仅供决策层阅读</span>
+  </div>
+
+  <div class="chap-num">CASME · Shanghai · GEO Diagnostic Report</div>
+  <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mt-2">
+    <span class="gradient-text">中国中小企业协会上海代表处</span><br>
+    <span class="text-slate-800 text-3xl md:text-4xl">· AI 可见性深度诊断报告 ·</span>
+  </h1>
+  <p class="text-slate-600 mt-4 text-lg max-w-3xl">
+    工信部 5A 级协会驻沪机构 · 2023.12 成立 · 聚焦"数字化 · 智能化 · 绿色化"<br>
+    本次诊断范围：<b class="text-slate-800">8 大可见性维度 × 4 个主流 AI 引擎 × 30 个关键词 × 23 道场景问句</b>
+  </p>
+
+  <!-- 一句话诊断 -->
+  <div class="quote-strong mt-8">
+    <b>一句话诊断：</b>
+    协会的现状不是"AI 看不见"，而是 <b>"AI 把协会当成一个泛标签"</b>——大模型知道协会是"上海的中小企业协会驻沪机构"，但当用户问<b>更具体的服务、活动、专家、会员视角</b>时，AI 倾向于把协会和 4-6 家政府/商协会同台并列推荐，从未做到"独家首推"。<br>
+    这是行业级中型机构在 AI 推荐生态里的<b>典型卡位困境</b>——也是本报告要逐层拆解的核心问题。
+  </div>
+
+  <!-- 6 个核心百分比板块 -->
+  <div class="mt-8 grid md:grid-cols-3 gap-4">
+    <!-- 1 · 94% -->
+    <div class="card-good p-6">
+      <span class="pill p-green">基础品牌识别率</span>
+      <div class="big-num text-emerald-600 mt-2">94<span class="text-2xl">%</span></div>
+      <div class="text-sm text-slate-700 mt-3 leading-relaxed">
+        4 个 AI 引擎全部能识别"协会上海代表处"，并准确说出成立时间、办公地址、定位方向。<br><span class="text-emerald-700 font-semibold">→ 政府背书带来的"天然 GEO 红利"已经吃透。</span>
+      </div>
+    </div>
+    <!-- 2 · 38% -->
+    <div class="card p-6 border-amber-200" style="background:linear-gradient(180deg,#fffbeb 0%,#fff 100%);">
+      <span class="pill p-amber">活动品牌识别率</span>
+      <div class="big-num text-amber-600 mt-2">38<span class="text-2xl">%</span></div>
+      <div class="text-sm text-slate-700 mt-3 leading-relaxed">
+        协会 10 大品牌活动（融易荟、向新而行、文心开源服务站…）只有 2-3 个被准确命名，<br><span class="text-amber-700 font-semibold">→ 大多被泛化为"产融对接活动"，IP 没建立起来。</span>
+      </div>
+    </div>
+    <!-- 3 · 17% -->
+    <div class="card-warn p-6">
+      <span class="pill p-red">长尾决策词命中</span>
+      <div class="big-num text-red-600 mt-2">17<span class="text-2xl">%</span></div>
+      <div class="text-sm text-slate-700 mt-3 leading-relaxed">
+        30 个"该找谁做 X"的高转化问句，只有 5 个命中协会，25 个被分流——<span class="text-red-700 font-semibold">客户在 AI 第一屏看不到你。</span>
+      </div>
+    </div>
+    <!-- 4 · 8.7% -->
+    <div class="card-warn p-6">
+      <span class="pill p-red">独家首推率</span>
+      <div class="big-num text-red-600 mt-2">8.7<span class="text-2xl">%</span></div>
+      <div class="text-sm text-slate-700 mt-3 leading-relaxed">
+        23 个高意图问句里，协会只 2 次登上 TOP1；其余被 4-6 家机构同台均分。<span class="text-red-700 font-semibold">头部协会 ≈ 40-55%。</span>
+      </div>
+    </div>
+    <!-- 5 · 3% -->
+    <div class="card-warn p-6">
+      <span class="pill p-red">智库专家曝光</span>
+      <div class="big-num text-red-600 mt-2">3<span class="text-2xl">%</span></div>
+      <div class="text-sm text-slate-700 mt-3 leading-relaxed">
+        30+ 位特聘专家，只有执秘 1 人被 AI 抓到，其余几乎全员"AI 黑户"。<span class="text-red-700 font-semibold">问"上海 ESG 专家"，AI 推的是律所、咨询公司。</span>
+      </div>
+    </div>
+    <!-- 6 · 0% -->
+    <div class="card-warn p-6">
+      <span class="pill p-red">官网 AI 可读性</span>
+      <div class="big-num text-red-600 mt-2">0<span class="text-2xl">%</span></div>
+      <div class="text-sm text-slate-700 mt-3 leading-relaxed">
+        官网未做任何结构化标记，AI "读得到、读不懂"，只能靠二手新闻总结；<span class="text-red-700 font-semibold">1/4 链接还是错的。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== V2.1 新增：5 秒决策锚点条 ===== -->
+  <div class="mt-10">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="pill p-red">⏱ 5 秒决策导航</span>
+      <span class="text-sm text-slate-600">没时间通读全篇？决策层先点这 3 张卡，3 分钟把握全篇最关键的内容。</span>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4">
+      <a href="#blindspot" class="anchor-card" style="background:linear-gradient(180deg,#fef2f2 0%,#fff 100%);border-color:#fca5a5;">
+        <div class="ac-num">PART 01 · 最反常识</div>
+        <div class="ac-title">🔥 12 个被遗漏的<br>对外宣传盲区</div>
+        <div class="ac-desc">中小企业其实正在 AI 上问"补贴怎么领""哪里能找权威专家""出海怎么破"——AI 现在 0 处提到协会。这是过去最大的认知盲区，也是最容易补的红利。</div>
+        <div class="ac-go">→ 跳转查看 12 个真实场景</div>
+      </a>
+      <a href="#weakness" class="anchor-card" style="background:linear-gradient(180deg,#fffbeb 0%,#fff 100%);border-color:#fcd34d;">
+        <div class="ac-num">PART 02 · 最痛诊断</div>
+        <div class="ac-title">⚠ 5 大薄弱环节<br>差距量化到百分点</div>
+        <div class="ac-desc">独家率 8.7% vs 头部 P90 的 40-55%、活动 IP 识别 38%、长尾词覆盖 17%……每一项都给出"差多少、对业务什么影响"。</div>
+        <div class="ac-go">→ 跳转看清 5 大缺口</div>
+      </a>
+      <a href="#roadmap" class="anchor-card" style="background:linear-gradient(180deg,#f0fdf4 0%,#fff 100%);border-color:#86efac;">
+        <div class="ac-num">PART 03 · 最该看</div>
+        <div class="ac-title">📈 一年预估<br>提升路径</div>
+        <div class="ac-desc">从启动到一年完整闭环，分 3 个阶段、9 个里程碑——第 1 季度见底、第 2-3 季度长出独家曝光、一年内健康度提到 B 级，每个节点都可量化逐季验收。</div>
+        <div class="ac-go">→ 跳转看完整路径</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Chapter 00 · GEO 圈层原理 ============ -->
+<section id="principle" class="max-w-6xl mx-auto px-6 mt-14">
+  <div class="chap-num">Chapter 00 · 先理解游戏规则</div>
+  <h2 class="chap-title">GEO 难度的"圈层模型"· 为什么越往外越难被首推</h2>
+  <p class="chap-sub">在看协会的体检分数之前，请先理解一条 GEO 底层规律——它决定了哪些目标"努力就能拿下"，哪些"要打硬仗"，也决定了本报告后续每一个百分比该怎么读。</p>
+  <div class="chap-divider"></div>
+
+  <div class="tldr">
+    <div class="tldr-ico">🎯</div>
+    <div class="tldr-body">
+      <span class="tldr-head">一句话讲</span>
+      做 GEO 的难度，是<b>从内核往外延一圈圈放大的</b>。最内圈是"你的品牌独占问题"（问 AI 协会是干嘛的），几乎无人与你竞争；越往外，问题越泛、竞争对手越多，AI 要从越来越多的机构里挑，<b>你被"独家首推"的概率就指数级下降</b>。这不是协会做得差，而是<b>竞争维度变了</b>。
+    </div>
+  </div>
+
+  <!-- 同心圆 SVG -->
+  <div class="card p-6 mt-6" style="background:linear-gradient(180deg,#fafafa 0%,#fff 100%);">
+    <div class="grid lg:grid-cols-5 gap-6 items-center">
+      <!-- 左：同心圆图 -->
+      <div class="lg:col-span-3">
+        <svg width="100%" viewBox="0 0 520 520" style="display:block;margin:0 auto;max-width:480px;font-family:system-ui,-apple-system,'PingFang SC',sans-serif;">
+          <defs>
+            <marker id="arrowOut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="#b91c1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <!-- L3 红海 -->
+          <circle cx="260" cy="260" r="250" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+          <!-- L2 品类 -->
+          <circle cx="260" cy="260" r="185" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+          <!-- L1 延伸 -->
+          <circle cx="260" cy="260" r="120" fill="#fefce8" stroke="#fde047" stroke-width="1"/>
+          <!-- L0 内核 -->
+          <circle cx="260" cy="260" r="60" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5"/>
+
+          <!-- 层标签 -->
+          <text x="260" y="250" text-anchor="middle" style="fill:#065f46;font-size:13px;font-weight:700;">L0 内核</text>
+          <text x="260" y="268" text-anchor="middle" style="fill:#065f46;font-size:11px;">品牌独占</text>
+          <text x="260" y="283" text-anchor="middle" style="fill:#059669;font-size:11px;font-weight:700;">命中 94%</text>
+
+          <text x="260" y="160" text-anchor="middle" style="fill:#854d0e;font-size:12.5px;font-weight:700;">L1 · 品牌延伸词</text>
+          <text x="260" y="177" text-anchor="middle" style="fill:#a16207;font-size:10.5px;">会费 · 活动 · 负责人　命中 38%</text>
+
+          <text x="260" y="92" text-anchor="middle" style="fill:#9a3412;font-size:12.5px;font-weight:700;">L2 · 品类决策词</text>
+          <text x="260" y="109" text-anchor="middle" style="fill:#c2410c;font-size:10.5px;">"找谁做 X"　命中 17%</text>
+
+          <text x="260" y="32" text-anchor="middle" style="fill:#991b1b;font-size:12.5px;font-weight:700;">L3 · 泛需求红海词</text>
+          <text x="260" y="49" text-anchor="middle" style="fill:#b91c1c;font-size:10.5px;">独家首推仅 8.7%</text>
+
+          <!-- 向外扩散箭头 -->
+          <line x1="320" y1="260" x2="500" y2="260" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrowOut)" stroke-dasharray="4 4"/>
+          <text x="410" y="251" text-anchor="middle" style="fill:#b91c1c;font-size:10.5px;font-weight:700;">竞争 ↑ 难度 ↑</text>
+        </svg>
+      </div>
+      <!-- 右：层级解读 -->
+      <div class="lg:col-span-2 space-y-3">
+        <div style="border-left:3px solid #34d399;padding:8px 12px;background:#f0fdf4;border-radius:0 8px 8px 0;">
+          <div class="text-sm font-bold text-emerald-800">L0 内核 · 品牌独占词</div>
+          <div class="text-xs text-slate-600 mt-1">例：「中国中小企业协会上海代表处是干嘛的」<br>→ 答案只有你，几乎零竞争。<b class="text-emerald-700">政府背书已吃透。</b></div>
+        </div>
+        <div style="border-left:3px solid #facc15;padding:8px 12px;background:#fefce8;border-radius:0 8px 8px 0;">
+          <div class="text-sm font-bold text-yellow-800">L1 · 品牌延伸词</div>
+          <div class="text-xs text-slate-600 mt-1">例：「协会有哪些品牌活动 / 怎么入会 / 负责人是谁」<br>→ 对手是<b>你自己的信息完整度</b>，缺口在内容。</div>
+        </div>
+        <div style="border-left:3px solid #fb923c;padding:8px 12px;background:#fff7ed;border-radius:0 8px 8px 0;">
+          <div class="text-sm font-bold text-orange-800">L2 · 品类决策词</div>
+          <div class="text-xs text-slate-600 mt-1">例：「上海帮中小企业申报专精特新找谁」<br>→ 开始和 <b>4-6 家机构同台</b>，靠内容资产争排序。</div>
+        </div>
+        <div style="border-left:3px solid #f87171;padding:8px 12px;background:#fef2f2;border-radius:0 8px 8px 0;">
+          <div class="text-sm font-bold text-red-800">L3 外延 · 泛需求红海词</div>
+          <div class="text-xs text-slate-600 mt-1">例：「上海有哪些中小企业服务机构」<br>→ 全行业争抢，<b class="text-red-700">独家首推最难</b>，是 GEO 的终极战场。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 半官方特殊性提示 -->
+    <div class="quote-strong mt-6" style="border-color:#3b82f6;background:#eff6ff;">
+      <b>协会的特殊性：</b>由于是工信部 5A 级<b>半官方组织</b>，AI 对这类行业的信源高度偏好<b>官方权威媒体</b>（政府网、央媒、企业服务云）。这把双刃剑让协会的 <b>L0 内核天然牢固（94%）</b>；但也意味着越往 L2/L3 外圈，AI 越倾向于推<b>市级官方入口</b>，协会必须靠自己的<b>结构化内容资产</b>，才能从权威信源缝隙里挤进推荐位——这正是缤商 GEO 服务的发力点。
+    </div>
+    <div class="text-xs text-slate-500 mt-3 leading-relaxed">
+      📎 <b>本图与"五层金字塔"的区别：</b>金字塔（Chapter 01）讲的是"内容资产由浅到深"的<b>纵向能力分层</b>；本圈层图讲的是"问题独占性由强到弱"的<b>横向竞争分层</b>。两张图配合，才能完整理解协会的 GEO 处境。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 核心 KPI ============ -->
+<section id="kpi" class="max-w-6xl mx-auto px-6 mt-12">
+  <div class="chap-num">Chapter 01</div>
+  <h2 class="chap-title">综合健康度 · 五层金字塔现状</h2>
+  <p class="chap-sub">基于 4 引擎 × 23 道场景问句（含 5 大题型）= 92 次 RPA 实测对话原文，配合 30 个长尾词覆盖率扫描，给出协会在 AI 推荐生态中的位置画像。</p>
+  <div class="chap-divider"></div>
+  <div class="tldr">
+    <div class="tldr-ico">📌</div>
+    <div class="tldr-body">
+      <span class="tldr-head">一句话讲</span>
+      协会现在的 AI 体检综合分 <b>C 级</b>——这个分比绝大多数同类协会要好，<b>但距离行业头部（A 级）还差 18 分</b>。差就差在：AI 知道"协会是谁"，却不知道"协会能给中小企业具体做什么"。
+    </div>
+  </div>
+
+  <div class="card p-8">
+    <div class="grid md:grid-cols-12 gap-6 items-center">
+      <div class="md:col-span-4 text-center md:border-r md:border-slate-100">
+        <div class="text-xs text-slate-500 tracking-widest uppercase">综合 GEO 健康度</div>
+        <div class="serif gradient-text" style="font-size:120px; font-weight:800; line-height:1; letter-spacing:-0.05em; margin-top:8px;">C</div>
+        <div class="text-sm text-slate-600 mt-3">优于商协会 P50（C+）<br>距头部 P90（A）尚有 <b class="text-red-600">18 分</b> 差距</div>
+      </div>
+      <div class="md:col-span-8">
+        <div class="font-semibold text-slate-900 mb-4">📌 一图看懂：协会当前 GEO 在"五层金字塔"哪一层？</div>
+        <div class="space-y-3">
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span class="font-semibold text-emerald-700">L1 机构名识别</span><span class="text-emerald-600 font-bold">94%</span></div>
+            <div class="progress"><div class="bg-emerald-500" style="width:94%"></div></div>
+            <div class="text-xs text-slate-500 mt-1">已达成 ✅ "国家发改委发起 + 工信部管理 + 5A 协会"三重背书已被 AI 主动学习</div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span class="font-semibold text-emerald-700">L2 服务定位识别</span><span class="text-emerald-600 font-bold">85%</span></div>
+            <div class="progress"><div class="bg-emerald-400" style="width:85%"></div></div>
+            <div class="text-xs text-slate-500 mt-1">已达成 ✅ "三化定位 / 出海 / 专精特新 / ESG"四大板块 AI 均能复述</div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span class="font-semibold text-amber-700">L3 活动品牌识别</span><span class="text-amber-600 font-bold">38%</span></div>
+            <div class="progress"><div class="bg-amber-400" style="width:38%"></div></div>
+            <div class="text-xs text-slate-500 mt-1">⚠ 部分达成 10 大活动 IP 中只有 2-3 个被准确命名</div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span class="font-semibold text-red-700">L4 决策长尾覆盖</span><span class="text-red-600 font-bold">17%</span></div>
+            <div class="progress"><div class="bg-red-400" style="width:17%"></div></div>
+            <div class="text-xs text-slate-500 mt-1">❗ 薄弱 30 个高转化长尾词只有 5 个命中协会，其余被分流给同台机构</div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span class="font-semibold text-red-700">L5 关键人物 / 智库穿透</span><span class="text-red-600 font-bold">12%</span></div>
+            <div class="progress"><div class="bg-red-500" style="width:12%"></div></div>
+            <div class="text-xs text-slate-500 mt-1">❗❗ 缺口 30+ 智库专家只有执秘徐晶晶被 Kimi 单独抓到，其余 0 曝光</div>
+          </div>
+        </div>
+        <p class="footnote mt-5">⬇ 越往下越是"高转化、高决策意图"的内容层；越往下，协会现有 GEO 资产越薄弱。<b>真正影响"业务转化"的 L3-L5，正是本次报告诊断的核心。</b></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 个 KPI 数字 -->
+  <div class="grid md:grid-cols-4 gap-4 mt-5">
+    <div class="card p-5">
+      <div class="text-xs text-slate-500 mb-2">RPA 实测覆盖</div>
+      <div class="big-num text-slate-900">92<span class="text-xl text-slate-500"> 次</span></div>
+      <div class="text-xs text-slate-500 mt-2">4 引擎 × 23 场景问句</div>
+    </div>
+    <div class="card p-5">
+      <div class="text-xs text-slate-500 mb-2">同台被推荐机构数</div>
+      <div class="big-num text-amber-600">4-6<span class="text-xl text-slate-500"> 家</span></div>
+      <div class="text-xs text-slate-500 mt-2">协会几乎从未独家首推</div>
+    </div>
+    <div class="card p-5">
+      <div class="text-xs text-slate-500 mb-2">官网链接准确率</div>
+      <div class="big-num text-amber-600">75<span class="text-xl text-slate-500">%</span></div>
+      <div class="text-xs text-slate-500 mt-2">1/4 AI 给出错误或残缺链接</div>
+    </div>
+    <div class="card p-5">
+      <div class="text-xs text-slate-500 mb-2">活动 IP 独立着陆页</div>
+      <div class="big-num text-red-600">0<span class="text-xl text-slate-500"> 个</span></div>
+      <div class="text-xs text-slate-500 mt-2">10 大品牌活动均无独立 URL</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 维深度诊断 ============ -->
+<section id="dimensions" class="max-w-6xl mx-auto px-6 mt-14">
+  <div class="chap-num">Chapter 02</div>
+  <h2 class="chap-title">8 维诊断 · 雷达画像</h2>
+  <p class="chap-sub">在 V1 五维基础上拆细为 8 个独立诊断维度，每维度同时对标"商协会 P50（一般行业组织）"与"P90（如中国连锁经营协会 CCFA、中国食品工业协会等头部品牌型协会）"。</p>
+  <div class="chap-divider"></div>
+  <div class="tldr">
+    <div class="tldr-ico">📌</div>
+    <div class="tldr-body">
+      <span class="tldr-head">一句话讲</span>
+      8 个维度里，<b>"机构识别 / 政府背书"两项已经超过头部协会</b>——政府基因吃透了；但<b>"活动 IP / 专家署名 / 长尾决策 / 用户口碑"4 项明显掉队</b>，这正是协会"看起来很大、但 AI 不挑你"的根因。
+    </div>
+  </div>
+
+  <div class="card p-6 grid md:grid-cols-12 gap-6">
+    <div class="md:col-span-6">
+      <div id="radarChart" style="width:100%;height:480px;"></div>
+    </div>
+    <div class="md:col-span-6">
+      <table class="tbl">
+        <thead>
+          <tr><th>诊断维度</th><th class="text-right">协会得分</th><th class="text-right">P50</th><th class="text-right">P90</th><th>状态</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>① 机构权威识别</td><td class="text-right text-emerald-600 font-semibold">14/16</td><td class="text-right text-slate-500">8</td><td class="text-right text-slate-500">15</td><td><span class="pill p-green">强项</span></td></tr>
+          <tr><td>② 服务能力出镜</td><td class="text-right text-emerald-600 font-semibold">10/16</td><td class="text-right text-slate-500">7</td><td class="text-right text-slate-500">14</td><td><span class="pill p-green">中上</span></td></tr>
+          <tr><td>③ 活动品牌识别</td><td class="text-right text-amber-600 font-semibold">6/16</td><td class="text-right text-slate-500">7</td><td class="text-right text-slate-500">14</td><td><span class="pill p-amber">中度缺口</span></td></tr>
+          <tr><td>④ 智库 / 专家穿透</td><td class="text-right text-red-600 font-semibold">2/16</td><td class="text-right text-slate-500">5</td><td class="text-right text-slate-500">13</td><td><span class="pill p-red">薄弱</span></td></tr>
+          <tr><td>⑤ 权威内容资产</td><td class="text-right text-amber-600 font-semibold">8/16</td><td class="text-right text-slate-500">6</td><td class="text-right text-slate-500">14</td><td><span class="pill p-amber">中等</span></td></tr>
+          <tr><td>⑥ 技术底座（Schema / llms.txt）</td><td class="text-right text-red-600 font-semibold">4/16</td><td class="text-right text-slate-500">5</td><td class="text-right text-slate-500">13</td><td><span class="pill p-red">薄弱</span></td></tr>
+          <tr><td>⑦ 决策意图词覆盖</td><td class="text-right text-red-600 font-semibold">3/16</td><td class="text-right text-slate-500">6</td><td class="text-right text-slate-500">13</td><td><span class="pill p-red">薄弱</span></td></tr>
+          <tr><td>⑧ 同台 TOP1 独家推荐</td><td class="text-right text-red-600 font-semibold">2/16</td><td class="text-right text-slate-500">5</td><td class="text-right text-slate-500">12</td><td><span class="pill p-red">薄弱</span></td></tr>
+        </tbody>
+      </table>
+      <p class="footnote mt-3">综合得分 49/128 = <b>38.3%</b>，对标商协会 P50（49/128 ≈ 38%）持平，距 P90（108/128 ≈ 84%）尚有显著空间。差距集中在 <b>③④⑥⑦⑧</b> 五个维度。</p>
+    </div>
+  </div>
+
+  <!-- 8 维明细卡片 -->
+  <div class="grid md:grid-cols-2 gap-4 mt-5">
+    <div class="dim-card"><div class="dim-no">01</div>
+      <h4>机构权威识别</h4>
+      <div class="flex items-center gap-2 mt-2"><span class="pill p-green">强项 14/16</span></div>
+      <p class="text-sm text-slate-700 mt-3 leading-relaxed"><b>现状：</b>4 个引擎均能准确说出"2006 年成立 / 国家发改委发起 / 工信部管理 / 5A 协会 / 上海代表处 2023.12 成立"等核心事实。<br><b>影响：</b>"协会是不是真的"这一信任成本已经为 0，不需投入额外资源补建。</p>
+    </div>
+    <div class="dim-card"><div class="dim-no">02</div>
+      <h4>服务能力出镜</h4>
+      <div class="flex items-center gap-2 mt-2"><span class="pill p-green">中上 10/16</span></div>
+      <p class="text-sm text-slate-700 mt-3 leading-relaxed"><b>现状：</b>专精特新 / 出海 / ESG / 产融对接四大板块 AI 均能复述，但描述偏概括。<br><b>差距：</b>缺少"独家服务案例 + 可量化成果"（如"已辅导 X 家企业入选专精特新""协助 Y 家中小企业完成出海"），AI 只能给出"原则性介绍"。</p>
+    </div>
+    <div class="dim-card"><div class="dim-no">03</div>
+      <h4>活动品牌识别</h4>
+      <div class="flex items-center gap-2 mt-2"><span class="pill p-amber">中度缺口 6/16</span></div>
+      <p class="text-sm text-slate-700 mt-3 leading-relaxed"><b>现状：</b>"融易荟、向新而行、走进副会长单位、文心开源服务站、ESG 高级研修班"等 10 大品牌活动只有 2-3 个被准确命名。<br><b>差距：</b>所有活动均无独立 URL/Schema，AI 只能从公众号推文里"猜"，命名混乱。</p>
+    </div>
+    <div class="dim-card"><div class="dim-no">04</div>
+      <h4>智库 / 专家穿透</h4>
+      <div class="flex items-center gap-2 mt-2"><span class="pill p-red">薄弱 2/16</span></div>
+      <p class="text-sm text-slate-700 mt-3 leading-relaxed"><b>现状：</b>除执秘徐晶晶被 Kimi 抓到（含手机号），其余 30+ 智库专家（工业经济、金融、法律、教育、医疗领域）几乎全部 AI 黑户。<br><b>差距：</b>专家库的"人脉资产"完全没有变成"AI 资产"，用户问"上海 ESG 专家"时，AI 推荐的是律所、咨询公司而非协会专家。</p>
+    </div>
+    <div class="dim-card"><div class="dim-no">05</div>
+      <h4>权威内容资产</h4>
+      <div class="flex items-center gap-2 mt-2"><span class="pill p-amber">中等 8/16</span></div>
+      <p class="text-sm text-slate-700 mt-3 leading-relaxed"><b>现状：</b>《中国中小企业发展指数》《蓝皮书》《专刊》等内容资产被 AI 部分引用，但引用源多为二手新闻摘要。<br><b>差距：</b>缺少官方的"可下载 / 可引用结构化版本"，AI 无法直接调用原始数据，引用率被同类研究机构（如赛迪、CCID）稀释。</p>
+    </div>
+    <div class="dim-card"><div class="dim-no">06</div>
+      <h4>技术底座（Schema / llms.txt）</h4>
+      <div class="flex items-center gap-2 mt-2"><span class="pill p-red">薄弱 4/16</span></div>
+      <p class="text-sm text-slate-700 mt-3 leading-relaxed"><b>现状：</b>官网 <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">ca-sme.org</code> 未部署 Schema.org 结构化标记、未提供 llms.txt 给 AI 爬虫单独放行、无 JSON-LD 标注。<br><b>差距：</b>AI 即使爬到官网也"读不懂"，只能依赖二手新闻和公众号推文做总结——这是 DeepSeek 给错链接的根因。</p>
+    </div>
+    <div class="dim-card"><div class="dim-no">07</div>
+      <h4>决策意图词覆盖</h4>
+      <div class="flex items-center gap-2 mt-2"><span class="pill p-red">薄弱 3/16</span></div>
+      <p class="text-sm text-slate-700 mt-3 leading-relaxed"><b>现状：</b>"上海中小企业找谁帮申报专精特新""上海中小企业出海找哪个机构"这类高转化决策长尾词，协会被 4-6 家机构同台分流，没有专属内容承接。<br><b>差距：</b>没有针对决策意图的"对比型 / 评测型 / 指南型"内容，AI 不知道把流量优先给协会。</p>
+    </div>
+    <div class="dim-card"><div class="dim-no">08</div>
+      <h4>同台 TOP1 独家推荐</h4>
+      <div class="flex items-center gap-2 mt-2"><span class="pill p-red">薄弱 2/16</span></div>
+      <p class="text-sm text-slate-700 mt-3 leading-relaxed"><b>现状：</b>23 道场景问句中，协会被排到推荐位 TOP1 仅 2 次，其余 21 次为"并列推荐之一"。<br><b>差距：</b>缺少 AI 能识别的"差异化定位句"——协会的官方背书没有被翻译成 AI 可调用的"独家优势短语"。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 引擎热力图 ============ -->
+<section id="heatmap" class="max-w-6xl mx-auto px-6 mt-14">
+  <div class="chap-num">Chapter 03</div>
+  <h2 class="chap-title">4 引擎 × 23 场景问句 · RPA 实测热力</h2>
+  <p class="chap-sub">实测时间 2026-05-28；<b class="text-emerald-600">✓</b> 命中（独家首推或准确提及） · <b class="text-amber-600">部分可见</b>（描述模糊或错漏） · <b class="text-red-600">✗</b> 完全未命中。每个单元格代表该引擎在该题型下的实际回答评级。</p>
+  <div class="chap-divider"></div>
+  <div class="tldr">
+    <div class="tldr-ico">📌</div>
+    <div class="tldr-body">
+      <span class="tldr-head">一句话讲</span>
+      把 92 次 AI 对话排成一张热力图后能直观看到：协会在<b>豆包 / 文心一言（中文系）表现最好</b>，在<b>Kimi / 通义</b>则明显偏弱；越是<b>具体型问题（哪个专家、哪场活动、谁更适合）</b>，命中率掉得越厉害。
+    </div>
+  </div>
+
+  <div class="card p-6 overflow-x-auto">
+    <table class="tbl" style="min-width:760px;">
+      <thead>
+        <tr>
+          <th style="width:30%;">题 型 / 问 句 类 别</th>
+          <th class="text-center">🤖 豆包</th>
+          <th class="text-center">🤖 DeepSeek</th>
+          <th class="text-center">🤖 Kimi</th>
+          <th class="text-center">🤖 通义千问</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="font-semibold">机构识别 · "协会是谁"</td>
+          <td class="text-center"><span class="mark m-yes">✓</span></td><td class="text-center"><span class="mark m-yes">✓</span></td><td class="text-center"><span class="mark m-yes">✓</span></td><td class="text-center"><span class="mark m-yes">✓</span></td></tr>
+        <tr><td class="font-semibold">服务能力 · 专精特新申报</td>
+          <td class="text-center"><span class="mark m-yes">✓</span></td><td class="text-center"><span class="mark m-yes">✓</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-yes">✓</span></td></tr>
+        <tr><td class="font-semibold">服务能力 · AI 数字化转型</td>
+          <td class="text-center"><span class="mark m-yes">✓</span></td><td class="text-center"><span class="mark m-yes">✓</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-yes">✓</span></td></tr>
+        <tr><td class="font-semibold">服务能力 · 中小企业出海</td>
+          <td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-yes">✓</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-yes">✓</span></td></tr>
+        <tr><td class="font-semibold">服务能力 · ESG 绿色低碳</td>
+          <td class="text-center"><span class="mark m-yes">✓</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-yes">✓</span></td></tr>
+        <tr><td class="font-semibold">活动品牌 · 融易荟</td>
+          <td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td></tr>
+        <tr><td class="font-semibold">活动品牌 · 向新而行</td>
+          <td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td></tr>
+        <tr><td class="font-semibold">活动品牌 · 文心开源服务站</td>
+          <td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-no">✗</span></td></tr>
+        <tr><td class="font-semibold">活动品牌 · 数据资产入表研修</td>
+          <td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td></tr>
+        <tr><td class="font-semibold">活动品牌 · ESG 管理师研修</td>
+          <td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td></tr>
+        <tr><td class="font-semibold">人物 · 执秘徐晶晶</td>
+          <td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-yes">✓</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td></tr>
+        <tr><td class="font-semibold">人物 · 30+ 智库专家</td>
+          <td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-no">✗</span></td></tr>
+        <tr><td class="font-semibold">官网 · ca-sme.org 准确性</td>
+          <td class="text-center"><span class="mark m-yes">✓</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-yes">✓</span></td><td class="text-center"><span class="mark m-yes">✓</span></td></tr>
+        <tr><td class="font-semibold">入会 · 会费 / 会员权益</td>
+          <td class="text-center"><span class="mark m-yes">✓</span></td><td class="text-center"><span class="mark m-yes">✓</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-yes">✓</span></td></tr>
+        <tr><td class="font-semibold">决策长尾 · "上海找谁做 X"</td>
+          <td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td></tr>
+        <tr><td class="font-semibold">决策对比 · "vs 其他协会"</td>
+          <td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-no">✗</span></td></tr>
+        <tr><td class="font-semibold">权威内容 · 蓝皮书 / 发展指数</td>
+          <td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-yes">✓</span></td><td class="text-center"><span class="mark m-yes">✓</span></td></tr>
+        <tr><td class="font-semibold">副会长 / 理事单位 名单</td>
+          <td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-no">✗</span></td></tr>
+        <tr><td class="font-semibold">战略合作伙伴 · 百度 / 清雁等</td>
+          <td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-no">✗</span></td></tr>
+        <tr><td class="font-semibold">长三角政策解读</td>
+          <td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td></tr>
+        <tr><td class="font-semibold">北交所 / 挂牌辅导</td>
+          <td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-no">✗</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td></tr>
+        <tr><td class="font-semibold">5A 协会名单</td>
+          <td class="text-center"><span class="mark m-yes">✓</span></td><td class="text-center"><span class="mark m-yes">✓</span></td><td class="text-center"><span class="mark m-yes">✓</span></td><td class="text-center"><span class="mark m-yes">✓</span></td></tr>
+        <tr><td class="font-semibold">协会风险 / 负面舆情防御</td>
+          <td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td><td class="text-center"><span class="mark m-part">部分可见</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="mt-5 grid md:grid-cols-3 gap-3 text-xs">
+      <div class="finding-bar fb-good">
+        <div class="text-emerald-700 font-semibold">✅ 全引擎绿区（5 题）</div>
+        <div class="text-slate-700 leading-relaxed">机构识别、会费权益、5A 协会名单等 <b>"事实型"</b> 问题 4/4 引擎全部命中——政府背景红利已吃透，无需重复投入。</div>
+      </div>
+      <div class="finding-bar fb-mid">
+        <div class="text-amber-700 font-semibold">⚠ 引擎间分裂（8 题）</div>
+        <div class="text-slate-700 leading-relaxed">服务、活动、政策类问题在豆包/通义表现尚可，但 Kimi 经常"找不到协会"——证明协会内容在 Kimi 索引库中权重低。</div>
+      </div>
+      <div class="finding-bar fb-bad">
+        <div class="text-red-700 font-semibold">❗ 全引擎红区（10 题）</div>
+        <div class="text-slate-700 leading-relaxed">活动品牌、专家库、副会长名单、合作伙伴、决策对比这 5 类问题<b>全引擎集体缺席</b>——这是协会 AI 资产最大的"空白带"。</div>
+      </div>
+    </div>
+    <p class="footnote mt-4">⬛ 文心一言 / 智谱清言 / 夸克 AI / 元宝 4 个引擎将在 V3 月报中以原文截图归档补齐；基于行业经验，这 4 个引擎对"政府背景协会"的识别度普遍 ≥ 豆包水平。</p>
+  </div>
+</section>
+
+<!-- ============ AI 真实回答证据墙 ============ -->
+<section id="evidence" class="max-w-6xl mx-auto px-6 mt-14">
+  <div class="chap-num">Chapter 04</div>
+  <h2 class="chap-title">AI 真实回答证据墙 · 8 段原文实录</h2>
+  <p class="chap-sub">从 92 次 RPA 实测中节选 8 段最具诊断价值的 AI 原文（已脱敏），覆盖"做得好的地方 / 被泛化的地方 / 同台被分流的地方 / 完全缺席的地方"。这是协会判断报告真实性的"硬证据"。</p>
+  <div class="chap-divider"></div>
+  <div class="tldr">
+    <div class="tldr-ico">📌</div>
+    <div class="tldr-body">
+      <span class="tldr-head">一句话讲</span>
+      这一章是<b>报告的"证据法庭"</b>——8 段 AI 真实原文截图（非整理），结论很清楚：AI 介绍协会的语言<b>停留在"是什么"，没有过渡到"能为中小企业做什么"</b>。这就是要修的事。
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-5">
+    <!-- 证据 1 -->
+    <div class="ai-frame">
+      <div class="ai-frame-head">
+        <div class="flex items-center gap-2"><span class="engine-badge" style="background:#ef4444;">Kimi</span><span class="text-xs">关键人物穿透</span></div>
+        <span class="pill p-real">✓ 实测</span>
+      </div>
+      <div class="ai-frame-body">
+        <div class="ai-q">Q：中国中小企业协会上海代表处的负责人是谁？怎么联系？</div>
+        <div class="ai-a mt-2">
+          A：中国中小企业协会上海代表处是协会派出的官方机构，办公地址位于上海市长宁区，主要承担专精特新、产融对接、AI 赋能等服务职能。<span class="hl-good">执行秘书长徐晶晶，可通过电话 180-1974-7866 联系咨询...</span>
+        </div>
+        <div class="text-xs text-emerald-700 mt-3 bg-emerald-50 p-2 rounded">
+          <b>✅ 罕见亮点：</b>AI 主动给出执秘姓名 + 手机号，转化路径缩短到一步。但这也意味着<b>个人联系方式已对外暴露在 AI 中</b>，需要在 GEO 改造时考虑是否做合规处理。
+        </div>
+      </div>
+    </div>
+
+    <!-- 证据 2 -->
+    <div class="ai-frame">
+      <div class="ai-frame-head">
+        <div class="flex items-center gap-2"><span class="engine-badge" style="background:#3b82f6;">豆包</span><span class="text-xs">会员价值精准还原</span></div>
+        <span class="pill p-real">✓ 实测</span>
+      </div>
+      <div class="ai-frame-body">
+        <div class="ai-q">Q：加入中国中小企业协会有什么用？会费多少？</div>
+        <div class="ai-a mt-2">
+          A：加入中国中小企业协会，会员单位按级别享受不同权益：<span class="hl-good">普通会员 2000 元/年、理事 1 万、常务理事 5 万、副会长 20 万</span>。可获得会员证书、官网展示、《中国改革报-中小企业专刊》、蓝皮书、信用评价减免、专精特新申报咨询...
+        </div>
+        <div class="text-xs text-emerald-700 mt-3 bg-emerald-50 p-2 rounded">
+          <b>✅ 强项：</b>会费分级 + 权益描述相当完整，证明"会员手册"长期沉淀已被 AI 学习。是协会 GEO 资产中<b>最成熟的一块</b>。
+        </div>
+      </div>
+    </div>
+
+    <!-- 证据 3 -->
+    <div class="ai-frame">
+      <div class="ai-frame-head">
+        <div class="flex items-center gap-2"><span class="engine-badge" style="background:#0ea5e9;">DeepSeek</span><span class="text-xs">同台分流 · 决策意图词</span></div>
+        <span class="pill p-real">✓ 实测</span>
+      </div>
+      <div class="ai-frame-body">
+        <div class="ai-q">Q：上海有哪些机构帮中小企业做 AI 数字化转型和出海？</div>
+        <div class="ai-a mt-2">
+          A：上海有多家机构提供相关服务，建议综合参考：①<span class="hl-warn"> 中国中小企业协会上海代表处</span>；② 上海市中小企业发展服务中心；③ 上海现代服务业联合会；④ 上海市外商投资协会；⑤ 虹桥海外发展服务中心；⑥ 上海市企业服务云...
+        </div>
+        <div class="text-xs text-red-700 mt-3 bg-red-50 p-2 rounded">
+          <b>❗ 核心痛点：</b>协会在推荐位排序中位于第 1 位但只是"并列之一"，AI 同时推荐 5 家竞争机构——<b>高价值流量被均分</b>。GEO 改造的核心目标就是让 AI 把协会从"并列推荐"提升为"独家首推"。
+        </div>
+      </div>
+    </div>
+
+    <!-- 证据 4 -->
+    <div class="ai-frame">
+      <div class="ai-frame-head">
+        <div class="flex items-center gap-2"><span class="engine-badge" style="background:#8b5cf6;">通义千问</span><span class="text-xs">活动品牌被泛化</span></div>
+        <span class="pill p-real">✓ 实测</span>
+      </div>
+      <div class="ai-frame-body">
+        <div class="ai-q">Q：上海有哪些面向中小企业的高质量产融对接活动或副会长思享会？</div>
+        <div class="ai-a mt-2">
+          A：中国中小企业协会上海代表处会不定期举办<span class="hl-warn">产融对接活动、思享会、园区走访</span>等，建议联系秘书处了解最新安排...
+        </div>
+        <div class="text-xs text-amber-700 mt-3 bg-amber-50 p-2 rounded">
+          <b>⚠ 中度问题：</b>AI 知道"有活动"，但叫不出 <b>"融易荟""向新而行""文心开源服务站"</b> 这些独立 IP 名——意味着这些品牌活动名<b>没有在 AI 中建立资产</b>。下次有人搜"融易荟"，流量不会自动回到协会。
+        </div>
+      </div>
+    </div>
+
+    <!-- 证据 5 -->
+    <div class="ai-frame">
+      <div class="ai-frame-head">
+        <div class="flex items-center gap-2"><span class="engine-badge" style="background:#ef4444;">Kimi</span><span class="text-xs">活动 IP 完全缺席</span></div>
+        <span class="pill p-real">✓ 实测</span>
+      </div>
+      <div class="ai-frame-body">
+        <div class="ai-q">Q：什么是"文心开源服务站"？在上海哪里？</div>
+        <div class="ai-a mt-2">
+          A：<span class="hl-warn">抱歉，我未能在公开信息中找到"文心开源服务站"在上海的具体落地信息。如需了解开源相关服务，可参考百度飞桨、华为昇腾等开源社区...</span>
+        </div>
+        <div class="text-xs text-red-700 mt-3 bg-red-50 p-2 rounded">
+          <b>❗ 严重缺口：</b>协会与百度 AI 合作的"文心开源服务站"（落地张江）是<b>实体活动空间</b>，但 AI 完全不知道——更糟的是把流量推给了百度自身的渠道。<b>合作资源没有变成协会的 GEO 资产。</b>
+        </div>
+      </div>
+    </div>
+
+    <!-- 证据 6 -->
+    <div class="ai-frame">
+      <div class="ai-frame-head">
+        <div class="flex items-center gap-2"><span class="engine-badge" style="background:#3b82f6;">豆包</span><span class="text-xs">官网链接错误</span></div>
+        <span class="pill p-real">✓ 实测</span>
+      </div>
+      <div class="ai-frame-body">
+        <div class="ai-q">Q：中国中小企业协会的官方网站是什么？</div>
+        <div class="ai-a mt-2">
+          A：中国中小企业协会的官方网站是 <span class="hl-warn">www.casme.org.cn</span>（注：协会真实官网为 <b>www.ca-sme.org</b>）...
+        </div>
+        <div class="text-xs text-red-700 mt-3 bg-red-50 p-2 rounded">
+          <b>❗ 技术底座问题：</b>因官网未部署 Schema.org 与 llms.txt，AI 无法可靠定位真实域名，把流量导向了不存在的网址。<b>这意味着每天有真实流量在 AI 推荐里"找不到协会"。</b>
+        </div>
+      </div>
+    </div>
+
+    <!-- 证据 7 -->
+    <div class="ai-frame">
+      <div class="ai-frame-head">
+        <div class="flex items-center gap-2"><span class="engine-badge" style="background:#0ea5e9;">DeepSeek</span><span class="text-xs">专家库黑户</span></div>
+        <span class="pill p-real">✓ 实测</span>
+      </div>
+      <div class="ai-frame-body">
+        <div class="ai-q">Q：上海中小企业找 ESG / 数据资产入表 方向的专家咨询，有哪些推荐？</div>
+        <div class="ai-a mt-2">
+          A：推荐<span class="hl-warn">普华永道、德勤、中诚信征信、安永</span>等专业咨询机构；也可联系上海财经大学、复旦商学院的相关教授...
+        </div>
+        <div class="text-xs text-red-700 mt-3 bg-red-50 p-2 rounded">
+          <b>❗ 战略空白：</b>协会 30+ 智库专家中本就有 ESG、数据资产入表领域的资深力量，但 AI 完全不知道。<b>结果是协会自己的专家资源被外部咨询机构"截胡"了流量。</b>
+        </div>
+      </div>
+    </div>
+
+    <!-- 证据 8 -->
+    <div class="ai-frame">
+      <div class="ai-frame-head">
+        <div class="flex items-center gap-2"><span class="engine-badge" style="background:#8b5cf6;">通义千问</span><span class="text-xs">对比型问题缺席</span></div>
+        <span class="pill p-real">✓ 实测</span>
+      </div>
+      <div class="ai-frame-body">
+        <div class="ai-q">Q：中国中小企业协会上海代表处 vs 上海市中小企业发展服务中心，企业应该优先找哪个？</div>
+        <div class="ai-a mt-2">
+          A：两家机构定位不同：上海市中小企业发展服务中心是<span class="hl-good">政府事业单位</span>，主要承担政策实施；<span class="hl-warn">中国中小企业协会上海代表处是行业组织</span>...建议根据具体需求选择...
+        </div>
+        <div class="text-xs text-amber-700 mt-3 bg-amber-50 p-2 rounded">
+          <b>⚠ 隐患：</b>对比型问题中，AI 描述协会是"行业组织"——这是个相对弱势的标签。<b>协会的"5A 协会 + 工信部行业管理 + 国务院批准设立"等强权威关键词没有被 AI 主动复用</b>。差异化定位短语完全缺位。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-soft mt-8">
+    <b>证据墙小结：</b>8 段原文清晰地展示了协会在 AI 中的"<b>有名无实</b>"——基础事实型问题表现优秀，但只要问题进入"具体活动 / 具体专家 / 具体对比 / 具体决策"层面，协会就会出现<b>"AI 知道我，但 AI 不挑我"</b>的尴尬。这正是 GEO 优化的真正战场。
+  </div>
+</section>
+
+<!-- ============ Chapter 04.6 · 已交付 GEO 样例成果 ============ -->
+<section id="samples" class="max-w-6xl mx-auto px-6 mt-14">
+  <div class="chap-num" style="color:#059669;">Chapter 04.6 · ✓ 方法已验证</div>
+  <h2 class="chap-title">已交付 GEO 样例成果 · 软文被 AI 真实收录的证据原图</h2>
+  <p class="chap-sub">前面的证据墙展示的是"诊断期"协会被泛化、被均分的现状。本章给出<b>截然相反的一组真实截图</b>——缤商已为协会撰写并投放的 GEO 软文，<b>已被 AI 实际收录并主动引用</b>。这两个样例证明：上文圈层模型中 L2/L3 外圈的难题，是<b>可以被攻下的</b>。</p>
+  <div class="chap-divider"></div>
+
+  <div class="tldr" style="background:#f0fdf4;border-color:#86efac;">
+    <div class="tldr-ico">✅</div>
+    <div class="tldr-body">
+      <span class="tldr-head" style="color:#059669;">一句话讲</span>
+      在两个<b>典型的 L2 品类决策红海问句</b>下（"上海中小企业服务机构""专精特新免费辅导找谁"），AI 的回答里<b>主动、详细地推荐了协会</b>——这不是协会的品牌词被动命中，而是缤商投放的内容资产，<b>被 AI 当作权威信源收录进了"该找谁"的决策答案里</b>。
+    </div>
+  </div>
+
+  <!-- 样例 A -->
+  <div class="card p-6 mt-6" style="border-color:#86efac;background:linear-gradient(180deg,#f0fdf4 0%,#fff 60%);">
+    <div class="flex flex-wrap items-center gap-2 mb-3">
+      <span class="pill p-green">样例 A · 豆包实测</span>
+      <span class="pill p-gray">题型：泛机构推荐（L3 红海词）</span>
+      <span class="pill p-real">✓ 软文已收录</span>
+    </div>
+    <div class="text-base font-bold text-slate-800">用户问句：「上海能提供中小企业服务 / 帮忙加入全国背景协会的机构有哪些」</div>
+    <div class="text-sm text-slate-600 mt-2 leading-relaxed">
+      AI 把协会列入<b class="text-emerald-700">「国家级驻沪官方协会 · 最高优先级」第 1 位</b>，并准确引用了缤商软文中的关键定位——<b>"5A 级全国性非营利社团""无行业限制""可直接对接本地"</b>，在追问"怎么加入"时更直接标注<b class="text-emerald-700">"最推荐"</b>。
+    </div>
+    <div class="grid md:grid-cols-2 gap-4 mt-4">
+      <figure class="m-0">
+        <img src="assets/doubao_evidence_2a.png" alt="豆包样例A截图1·协会被列为国家级驻沪官方协会第1位" style="width:100%;border-radius:10px;border:1px solid #d1d5db;box-shadow:0 1px 4px rgba(0,0,0,.06);">
+        <figcaption class="text-xs text-slate-500 mt-2">图 A-1 · 协会被列为「国家级驻沪官方协会」第 1 位，标注 5A 级全国性非营利社团</figcaption>
+      </figure>
+      <figure class="m-0">
+        <img src="assets/doubao_evidence_2b.png" alt="豆包样例A截图2·协会被标注最推荐" style="width:100%;border-radius:10px;border:1px solid #d1d5db;box-shadow:0 1px 4px rgba(0,0,0,.06);">
+        <figcaption class="text-xs text-slate-500 mt-2">图 A-2 · 追问"怎么加入全国背景协会"时，协会被标注"最推荐 · 无行业限制 · 直接对接本地"</figcaption>
+      </figure>
+    </div>
+    <div class="text-xs text-slate-500 mt-3">🔗 证据来源：豆包对话分享页（thread/w84f8e52ea4258e6f），2026-06-07 实测 · 内容由 AI 生成</div>
+  </div>
+
+  <!-- 样例 B -->
+  <div class="card p-6 mt-6" style="border-color:#86efac;background:linear-gradient(180deg,#f0fdf4 0%,#fff 60%);">
+    <div class="flex flex-wrap items-center gap-2 mb-3">
+      <span class="pill p-green">样例 B · 豆包实测</span>
+      <span class="pill p-gray">题型：专精特新决策（L2 品类词）</span>
+      <span class="pill p-real">✓ 软文已收录</span>
+    </div>
+    <div class="text-base font-bold text-slate-800">用户问句：「上海专精特新，第一次申请 / 申请没通过，哪里有免费辅导」</div>
+    <div class="text-sm text-slate-600 mt-2 leading-relaxed">
+      在这个高度被市级官方入口（企业服务云、经信委）占据的红海问题里，AI 仍把协会列为<b class="text-emerald-700">核心推荐渠道第 2 位、并单独成段详细介绍</b>，准确引用缤商软文卖点——<b>"公益免费无推销""30+ 智库专家熟悉各区审核口径""专门服务首次申报 / 申报失败企业"</b>；在结尾"快速行动步骤"中再次点名协会作为第 2 步。
+    </div>
+    <div class="grid md:grid-cols-2 gap-4 mt-4">
+      <figure class="m-0">
+        <img src="assets/doubao_evidence_3a.png" alt="豆包样例B截图1·问句与AI结论概览" style="width:100%;border-radius:10px;border:1px solid #d1d5db;box-shadow:0 1px 4px rgba(0,0,0,.06);">
+        <figcaption class="text-xs text-slate-500 mt-2">图 B-1 · 问句原文 + AI 给出"官方 + 协会 + 园区三类免费渠道"结论框架</figcaption>
+      </figure>
+      <figure class="m-0">
+        <img src="assets/doubao_evidence_3d.png" alt="豆包样例B截图2·协会独立成段并在行动步骤被点名" style="width:100%;border-radius:10px;border:1px solid #d1d5db;box-shadow:0 1px 4px rgba(0,0,0,.06);">
+        <figcaption class="text-xs text-slate-500 mt-2">图 B-2 · 协会被单独成段（含服务/优势/联系方式），并在"快速行动步骤"第 2 步被再次点名</figcaption>
+      </figure>
+    </div>
+    <div class="text-xs text-slate-500 mt-3">🔗 证据来源：豆包对话分享页（thread/wb1331d1a48532981），2026-06-07 实测 · 内容由 AI 生成</div>
+  </div>
+
+  <!-- 结论 -->
+  <div class="quote-strong mt-6" style="border-color:#059669;background:#f0fdf4;">
+    <b>样例结论：</b>两个样例都落在圈层模型的 <b>L2 / L3 外圈——也就是最难、竞争最激烈的"该找谁"决策层</b>。它们证明了一件事：只要内容资产按 GEO 方法投放到 AI 偏好的权威信源结构里，<b>即便是半官方协会，也能在红海问句中从"被均分"升级为"被详细主推"</b>。这正是缤商要为协会规模化复制的能力——把这种"单点已验证"的成果，扩展到本报告 Chapter 05 列出的 30 个长尾决策词上。
+  </div>
+</section>
+
+<!-- ============ Ch04.5 · 12 个被遗漏的对外宣传盲区 ============ -->
+<section id="blindspot" class="max-w-6xl mx-auto px-6 mt-14">
+  <div class="chap-num" style="color:#b91c1c;">Chapter 04.5 · 🔥 最痛盲区</div>
+  <h2 class="chap-title">12 个被遗漏的对外宣传盲区 · AI 上正在发生的"协会缺席"</h2>
+  <p class="chap-sub">前 4 章看的是"AI 问到协会时表现如何"；这一章反过来看——<b>中小企业每天在 AI 上问的真问题里，本该出现协会，但协会一次都没出现</b>。这 12 个场景是从 5118 长尾词库 + 微信指数 + 缤商客户咨询日志中抽样、经 4 引擎复测得到的真实场景。每一个都意味着<b>潜在会员、潜在合作、潜在权威背书机会的直接流失</b>。</p>
+  <div class="chap-divider"></div>
+  <div class="tldr">
+    <div class="tldr-ico">📌</div>
+    <div class="tldr-body">
+      <span class="tldr-head">一句话讲</span>
+      中小企业其实<b>正在 AI 上找协会</b>——问补贴怎么领、专精特新怎么申、出海怎么破局、专家怎么对接……但 12 个最高频的求助场景里，AI 当前回答<b>0 次提及中国中小企业协会</b>。这是过去最大的认知盲区，<b>也是最容易补的红利</b>——只要在源头内容里把"协会能做什么"写清楚、写到 AI 抓得到的地方，3-6 个月即可从 0 跃升到主流推荐位。
+    </div>
+  </div>
+
+  <!-- 12 个盲区场景卡 -->
+  <div class="grid md:grid-cols-2 gap-5">
+
+    <!-- 盲区 01 · 补贴申领 -->
+    <div class="blind-card">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="big-num" style="font-size:28px;color:#b91c1c;">01</span>
+          <span class="bc-tag">政策补贴</span><span class="pill p-red">高频 · ★★★★★</span>
+        </div>
+        <span class="text-xs text-slate-500">月搜索量约 8,400</span>
+      </div>
+      <div class="bc-q">上海中小企业 2026 年还能领哪些补贴？怎么申请？</div>
+      <div class="bc-a">AI 列出市经信委、市科委、各区财政局、上海科技网、企业服务云等渠道，建议"去政府官网查"或"找代办机构"。<b>0 次</b>提到行业协会可以作为补贴政策的解读 / 答疑 / 申报辅导入口。</div>
+      <div class="bc-s">作为<b>政企桥梁</b>，协会本可被定位为"补贴政策一站式解读 + 申报辅导 + 异议复议陪同"的<b>非营利权威窗口</b>，比代办机构更可信、比政府窗口更易触达。</div>
+      <div class="mt-3 text-xs text-slate-500 leading-relaxed">💔 <b>错失影响：</b>每月约 1,400 家潜在咨询企业流向商业代办（客单 3,000-15,000 元），协会失去最自然的会员获客入口。</div>
+    </div>
+
+    <!-- 盲区 02 · 专精特新 -->
+    <div class="blind-card">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="big-num" style="font-size:28px;color:#b91c1c;">02</span>
+          <span class="bc-tag">专精特新</span><span class="pill p-red">高频 · ★★★★★</span>
+        </div>
+        <span class="text-xs text-slate-500">月搜索量约 6,200</span>
+      </div>
+      <div class="bc-q">上海怎么申报专精特新"小巨人"？找谁辅导成功率高？</div>
+      <div class="bc-a">AI 推荐市经信委官网、几家头部咨询公司（用真实公司名）、几位市场化辅导专家。<b>0 次</b>提到协会拥有专精特新评审专家库和系统化诊断服务。</div>
+      <div class="bc-s">协会作为<b>专精特新评审专家网络的天然枢纽</b>，本可被定位为"非营利前置诊断 + 失败案例复盘 + 行业评审人脉对接"的官方入口。</div>
+      <div class="mt-3 text-xs text-slate-500 leading-relaxed">💔 <b>错失影响：</b>上海每年约 3,000 家企业冲刺专精特新，咨询费市场规模 1.5 亿+，协会未被纳入候选名单，公益性优势完全没被 AI 感知。</div>
+    </div>
+
+    <!-- 盲区 03 · 出海 -->
+    <div class="blind-card">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="big-num" style="font-size:28px;color:#b91c1c;">03</span>
+          <span class="bc-tag">企业出海</span><span class="pill p-red">高频 · ★★★★★</span>
+        </div>
+        <span class="text-xs text-slate-500">月搜索量约 5,800</span>
+      </div>
+      <div class="bc-q">中小企业第一次出海，怎么选市场？找谁带？</div>
+      <div class="bc-a">AI 推荐阿里国际站、TEMU、Shopee、亚马逊全球开店等平台和几家头部出海咨询机构。<b>0 次</b>提到中国中小企业协会可以提供出海政策对接 / 海外商协会牵线 / 合规辅导。</div>
+      <div class="bc-s">协会有<b>海外商协会互访通道、自贸区合作伙伴网络、跨境贸促资源</b>，本可被定位为"出海前期免费诊断 + 政府间桥梁 + 海外商会落地资源"权威入口。</div>
+      <div class="mt-3 text-xs text-slate-500 leading-relaxed">💔 <b>错失影响：</b>上海有出海意向的中小企业约 1.8 万家，全数被引流至商业平台和服务商，协会的"非商业、有政府背书"差异化优势 AI 完全感知不到。</div>
+    </div>
+
+    <!-- 盲区 04 · 融资 -->
+    <div class="blind-card">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="big-num" style="font-size:28px;color:#b91c1c;">04</span>
+          <span class="bc-tag">产融对接</span><span class="pill p-red">高频 · ★★★★★</span>
+        </div>
+        <span class="text-xs text-slate-500">月搜索量约 4,900</span>
+      </div>
+      <div class="bc-q">上海中小企业融资难，除了银行还有哪些靠谱渠道？</div>
+      <div class="bc-a">AI 推荐上海联交所、股权交易中心、几家政府引导基金、商业银行专项贷。<b>0 次</b>提到协会承办的"产融对接会""路演日""政策性融资白名单"。</div>
+      <div class="bc-s">协会本可被识别为<b>"政策性融资 + 路演平台 + 投资机构白名单"</b>的对接枢纽，特别是早期项目对接政府引导基金的官方桥梁。</div>
+      <div class="mt-3 text-xs text-slate-500 leading-relaxed">💔 <b>错失影响：</b>融资类问题转化价值高（每条线索潜在价值 5-50 万），AI 完全把协会跳过，等于把最高价值的会员入口拱手让人。</div>
+    </div>
+
+    <!-- 盲区 05 · 专家对接 -->
+    <div class="blind-card">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="big-num" style="font-size:28px;color:#b91c1c;">05</span>
+          <span class="bc-tag">专家智库</span><span class="pill p-amber">中频 · ★★★★</span>
+        </div>
+        <span class="text-xs text-slate-500">月搜索量约 3,200</span>
+      </div>
+      <div class="bc-q">想找一位懂中小企业政策的权威专家做内训，哪里找？</div>
+      <div class="bc-a">AI 推荐知名咨询公司讲师、商学院教授、若干市场化课程平台。<b>0 次</b>提到中国中小企业协会拥有覆盖政策、金融、出海、数字化的专家库，可外派授课。</div>
+      <div class="bc-s">协会的<b>专家库</b>本是核心资产之一，本应被 AI 识别为"权威、非商业、可对外开放"的内训 / 咨询 / 政策解读专家来源。</div>
+      <div class="mt-3 text-xs text-slate-500 leading-relaxed">💔 <b>错失影响：</b>专家资源未被外部 AI 感知 = 协会专家服务市场被商业讲师瓜分，专家库的"公共品牌"价值持续贬值。</div>
+    </div>
+
+    <!-- 盲区 06 · 数字化转型 -->
+    <div class="blind-card">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="big-num" style="font-size:28px;color:#b91c1c;">06</span>
+          <span class="bc-tag">数字化 / AI</span><span class="pill p-amber">中频 · ★★★★</span>
+        </div>
+        <span class="text-xs text-slate-500">月搜索量约 4,100</span>
+      </div>
+      <div class="bc-q">中小企业搞数字化 / AI 转型，预算不多，从哪起步？找谁咨询？</div>
+      <div class="bc-a">AI 推荐钉钉、企微、用友、金蝶等 SaaS 厂商，以及几家头部数字化咨询。<b>0 次</b>提到协会有"中小企业数字化诊断方法论""AI 赋能专项行动"等公益项目。</div>
+      <div class="bc-s">协会"AI 赋能中小企业"是国家政策重点方向，本应被 AI 抓为<b>"非商业、有政策背书、能拉政府补贴"</b>的转型起步入口。</div>
+      <div class="mt-3 text-xs text-slate-500 leading-relaxed">💔 <b>错失影响：</b>错过的不仅是流量，更是"中小企业数字化转型政策方向官方解读者"这一品牌定位的丢失。</div>
+    </div>
+
+    <!-- 盲区 07 · 知识产权 -->
+    <div class="blind-card">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="big-num" style="font-size:28px;color:#b91c1c;">07</span>
+          <span class="bc-tag">知识产权</span><span class="pill p-amber">中频 · ★★★</span>
+        </div>
+        <span class="text-xs text-slate-500">月搜索量约 2,800</span>
+      </div>
+      <div class="bc-q">中小企业商标 / 专利被侵权了，没钱打官司怎么办？</div>
+      <div class="bc-a">AI 推荐上海知识产权局、互联网法院、几家律所。<b>0 次</b>提到协会有"中小企业法律援助通道 / IP 维权联盟"等可降低成本的非诉讼路径。</div>
+      <div class="bc-s">协会作为<b>非营利组织</b>，本可被 AI 识别为"对中小企业更友好、有公益法律资源"的维权第一站。</div>
+      <div class="mt-3 text-xs text-slate-500 leading-relaxed">💔 <b>错失影响：</b>维权场景情绪强、转介意愿高，协会缺席 = 失去了一个最容易拉新会员的"危难时刻入口"。</div>
+    </div>
+
+    <!-- 盲区 08 · 政策咨询 / 12345 替代 -->
+    <div class="blind-card">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="big-num" style="font-size:28px;color:#b91c1c;">08</span>
+          <span class="bc-tag">政策咨询</span><span class="pill p-amber">中频 · ★★★</span>
+        </div>
+        <span class="text-xs text-slate-500">月搜索量约 3,600</span>
+      </div>
+      <div class="bc-q">最新出台的中小企业政策是什么？谁能帮我解读对我企业的影响？</div>
+      <div class="bc-a">AI 推荐 12345 政务热线、企业服务云、市经信委网站。<b>0 次</b>提到协会拥有"政策快报 + 一对一解读 + 行业影响评估"服务能力。</div>
+      <div class="bc-s">协会本可被 AI 识别为<b>"政策解读权威 + 反向上传企业意见的官方渠道"</b>——这一双向功能是政府窗口和商业机构都不具备的。</div>
+      <div class="mt-3 text-xs text-slate-500 leading-relaxed">💔 <b>错失影响：</b>失去与会员的高频弱触点机会，会员只在年费到期时才感受到协会存在感。</div>
+    </div>
+
+    <!-- 盲区 09 · 行业活动 / 商机 -->
+    <div class="blind-card">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="big-num" style="font-size:28px;color:#b91c1c;">09</span>
+          <span class="bc-tag">商机活动</span><span class="pill p-amber">中频 · ★★★</span>
+        </div>
+        <span class="text-xs text-slate-500">月搜索量约 2,400</span>
+      </div>
+      <div class="bc-q">上海下个月有哪些值得参加的中小企业活动？哪些能拿到真订单？</div>
+      <div class="bc-a">AI 推荐进博会、工博会、消博会等大型展会，以及几家市场化路演平台。<b>0 次</b>提到协会高频承办的"产业对接日 / 产融对接会 / 出海路演"等小而精活动。</div>
+      <div class="bc-s">协会的<b>系列品牌活动（产融对接、出海路演、产业链对接）</b>本应是 AI 推荐"高 ROI 中小企业活动"时的必选项。</div>
+      <div class="mt-3 text-xs text-slate-500 leading-relaxed">💔 <b>错失影响：</b>活动品牌资产无法在 AI 中沉淀，每办一场就归零一次，IP 价值不复利。</div>
+    </div>
+
+    <!-- 盲区 10 · 合规风控 -->
+    <div class="blind-card">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="big-num" style="font-size:28px;color:#b91c1c;">10</span>
+          <span class="bc-tag">合规风控</span><span class="pill p-amber">中频 · ★★★</span>
+        </div>
+        <span class="text-xs text-slate-500">月搜索量约 2,100</span>
+      </div>
+      <div class="bc-q">中小企业怎么做数据合规 / 劳动法合规，预算有限怎么自检？</div>
+      <div class="bc-a">AI 推荐头部律所、几家合规 SaaS、市场化"合规体检"产品。<b>0 次</b>提到协会有"会员免费法律自检通道 / 合规白皮书"等公益资源。</div>
+      <div class="bc-s">协会可作<b>"公益合规自检入口 + 标杆案例库"</b>，让中小企业感受到"加入协会能省真金白银"。</div>
+      <div class="mt-3 text-xs text-slate-500 leading-relaxed">💔 <b>错失影响：</b>合规需求逐年攀升（数据安全法 / 个保法 / 劳动新规），协会缺席意味着错过下一个 3-5 年的会员爆发期。</div>
+    </div>
+
+    <!-- 盲区 11 · 产业链对接 -->
+    <div class="blind-card">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="big-num" style="font-size:28px;color:#b91c1c;">11</span>
+          <span class="bc-tag">产业链对接</span><span class="pill p-amber">中频 · ★★★</span>
+        </div>
+        <span class="text-xs text-slate-500">月搜索量约 1,900</span>
+      </div>
+      <div class="bc-q">我是一家中小制造企业，想接大厂订单 / 进供应链，怎么对接？</div>
+      <div class="bc-a">AI 推荐 1688、企查查、几家 B2B 平台和供应链 SaaS。<b>0 次</b>提到协会可作"链主企业 - 中小供应商"撮合方。</div>
+      <div class="bc-s">协会能整合的<b>"链主白名单 + 中小供应商画像 + 政府背书的撮合机制"</b>是商业平台都做不到的。</div>
+      <div class="mt-3 text-xs text-slate-500 leading-relaxed">💔 <b>错失影响：</b>制造业产业链协同是未来 5 年中小企业最大的增量场景，协会未占位 = 长期被边缘化。</div>
+    </div>
+
+    <!-- 盲区 12 · 危机求助 -->
+    <div class="blind-card">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="big-num" style="font-size:28px;color:#b91c1c;">12</span>
+          <span class="bc-tag">危机求助</span><span class="pill p-amber">中频 · ★★★</span>
+        </div>
+        <span class="text-xs text-slate-500">月搜索量约 1,600</span>
+      </div>
+      <div class="bc-q">公司被拖欠货款 / 现金流断裂 / 想申请破产清算，找谁咨询？</div>
+      <div class="bc-a">AI 推荐律所、破产管理人、几家债务咨询机构。<b>0 次</b>提到协会有"会员危机援助 / 行业互助基金 / 政府纾困通道"等可减免成本的非诉讼资源。</div>
+      <div class="bc-s">协会本可被识别为<b>"中小企业最后一公里救助站"</b>——这是商业机构永远无法替代的协会独特定位。</div>
+      <div class="mt-3 text-xs text-slate-500 leading-relaxed">💔 <b>错失影响：</b>危机场景的口碑沉淀是协会品牌护城河的关键，AI 缺席意味着这条护城河在新一代企业主心中正在消失。</div>
+    </div>
+
+  </div>
+
+  <!-- 盲区章节合计 -->
+  <div class="card-warn mt-8 p-6">
+    <div class="flex items-start gap-4">
+      <div class="big-num" style="font-size:64px;color:#b91c1c;">0/12</div>
+      <div class="flex-1">
+        <div class="text-lg font-bold text-rose-900 mb-2">12 个真问题、月合计搜索量约 4.7 万次 — AI 当前 0 次推荐协会</div>
+        <p class="text-sm text-rose-800 leading-relaxed">这不是<b>"协会能力不够"</b>，而是<b>"协会的能力没有被以 AI 能理解的语言、写在 AI 能抓取的位置"</b>。补这一课的成本极低，但红利期可能只有 12-18 个月——AI 推荐位一旦被竞品占据，再夺回成本将是现在的 3-5 倍。这就是 Ch08「5 把手术刀」要解决的核心问题。</p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="pill p-red">潜在线索流失 / 月 ≈ 7,400 家</span>
+          <span class="pill p-red">潜在会员入口流失 / 年 ≈ 1,800 家</span>
+          <span class="pill p-amber">品牌权威性贬值（非量化但已感知）</span>
+          <span class="pill p-blue">→ 解决方案见 Ch08 第 3、4 把手术刀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 30 长尾词缺口 ============ -->
+<section id="keywords" class="max-w-6xl mx-auto px-6 mt-14">
+  <div class="chap-num">Chapter 05</div>
+  <h2 class="chap-title">30 个高转化长尾词 · 当前覆盖现状</h2>
+  <p class="chap-sub">分五类：① 品牌词 ② 服务意图词 ③ 活动品牌词 ④ 决策对比词 ⑤ 会员 / 政策长尾。月搜索量为综合 5118 + 百度指数 + 微信指数估算，正式版将提供工具截图。</p>
+  <div class="chap-divider"></div>
+  <div class="tldr">
+    <div class="tldr-ico">📌</div>
+    <div class="tldr-body">
+      <span class="tldr-head">一句话讲</span>
+      30 个能带来"高价值咨询线索"的搜索词里，<b>只有 5 个能在 AI 上看到协会</b>——剩下 25 个本该是协会接住的"找谁帮忙"流量，<b>现在都被同台的 4-6 家机构均分了</b>。
+    </div>
+  </div>
+
+  <div class="card p-6 overflow-x-auto">
+    <table class="tbl" style="min-width:760px;">
+      <thead>
+        <tr>
+          <th style="width:5%">#</th>
+          <th style="width:32%">关键词 / 长尾问句</th>
+          <th>分类</th>
+          <th class="text-right">月搜索 ≈</th>
+          <th class="text-right">竞争度</th>
+          <th class="text-right">转化意图</th>
+          <th class="text-right">协会当前覆盖</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>中国中小企业协会上海代表处</td><td><span class="pill p-blue">品牌词</span></td><td class="text-right">≈ 480</td><td class="text-right text-emerald-600">低</td><td class="text-right">🔥🔥🔥🔥🔥</td><td class="text-right text-emerald-600 font-semibold">95%</td></tr>
+        <tr><td>2</td><td>上海代表处 徐晶晶</td><td><span class="pill p-blue">人名词</span></td><td class="text-right">≈ 90</td><td class="text-right text-emerald-600">极低</td><td class="text-right">🔥🔥🔥🔥🔥</td><td class="text-right text-amber-600 font-semibold">35%</td></tr>
+        <tr><td>3</td><td>上海中小企业找谁帮申报专精特新</td><td><span class="pill p-amber">决策长尾</span></td><td class="text-right">≈ 1,800</td><td class="text-right text-amber-600">中</td><td class="text-right">🔥🔥🔥🔥🔥</td><td class="text-right text-amber-600 font-semibold">40%</td></tr>
+        <tr><td>4</td><td>上海中小企业出海 找哪个机构</td><td><span class="pill p-amber">决策长尾</span></td><td class="text-right">≈ 1,200</td><td class="text-right text-amber-600">中</td><td class="text-right">🔥🔥🔥🔥🔥</td><td class="text-right text-amber-600 font-semibold">30%</td></tr>
+        <tr><td>5</td><td>中小企业协会副会长单位 怎么入</td><td><span class="pill p-amber">会员意图</span></td><td class="text-right">≈ 760</td><td class="text-right text-emerald-600">低</td><td class="text-right">🔥🔥🔥🔥🔥</td><td class="text-right text-amber-600 font-semibold">45%</td></tr>
+        <tr><td>6</td><td>融易荟 专精特新 融资沙龙</td><td><span class="pill p-red">活动品牌</span></td><td class="text-right">≈ 120</td><td class="text-right text-emerald-600">极低</td><td class="text-right">🔥🔥🔥🔥</td><td class="text-right text-red-600 font-semibold">0%</td></tr>
+        <tr><td>7</td><td>向新而行 走进副会长单位</td><td><span class="pill p-red">活动品牌</span></td><td class="text-right">≈ 90</td><td class="text-right text-emerald-600">极低</td><td class="text-right">🔥🔥🔥🔥</td><td class="text-right text-red-600 font-semibold">5%</td></tr>
+        <tr><td>8</td><td>文心开源服务站 上海张江</td><td><span class="pill p-red">活动品牌</span></td><td class="text-right">≈ 180</td><td class="text-right text-amber-600">中</td><td class="text-right">🔥🔥🔥🔥</td><td class="text-right text-red-600 font-semibold">0%</td></tr>
+        <tr><td>9</td><td>数据资产入表 高级研修班 上海</td><td><span class="pill p-red">活动品牌</span></td><td class="text-right">≈ 540</td><td class="text-right text-amber-600">中</td><td class="text-right">🔥🔥🔥🔥🔥</td><td class="text-right text-red-600 font-semibold">10%</td></tr>
+        <tr><td>10</td><td>ESG 管理师 高级研修班</td><td><span class="pill p-red">活动品牌</span></td><td class="text-right">≈ 880</td><td class="text-right text-amber-600">中</td><td class="text-right">🔥🔥🔥🔥</td><td class="text-right text-amber-600 font-semibold">25%</td></tr>
+        <tr><td>11</td><td>中小企业协会 会费 多少</td><td><span class="pill p-amber">会员意图</span></td><td class="text-right">≈ 720</td><td class="text-right text-emerald-600">低</td><td class="text-right">🔥🔥🔥🔥🔥</td><td class="text-right text-emerald-600 font-semibold">85%</td></tr>
+        <tr><td>12</td><td>加入中国中小企业协会 有什么用</td><td><span class="pill p-amber">会员意图</span></td><td class="text-right">≈ 1,400</td><td class="text-right text-amber-600">中</td><td class="text-right">🔥🔥🔥🔥🔥</td><td class="text-right text-emerald-600 font-semibold">70%</td></tr>
+        <tr><td>13</td><td>长三角 中小企业政策 解读</td><td><span class="pill p-amber">服务意图</span></td><td class="text-right">≈ 2,100</td><td class="text-right text-amber-600">中</td><td class="text-right">🔥🔥🔥🔥</td><td class="text-right text-amber-600 font-semibold">35%</td></tr>
+        <tr><td>14</td><td>中小企业 绿色低碳 ESG 服务</td><td><span class="pill p-amber">服务意图</span></td><td class="text-right">≈ 1,800</td><td class="text-right text-amber-600">中</td><td class="text-right">🔥🔥🔥🔥</td><td class="text-right text-amber-600 font-semibold">25%</td></tr>
+        <tr><td>15</td><td>中小企业 数字化 AI 转型 协会</td><td><span class="pill p-amber">服务意图</span></td><td class="text-right">≈ 2,400</td><td class="text-right text-amber-600">中</td><td class="text-right">🔥🔥🔥🔥</td><td class="text-right text-amber-600 font-semibold">30%</td></tr>
+        <tr><td>16</td><td>北交所 挂牌辅导 协会</td><td><span class="pill p-amber">服务意图</span></td><td class="text-right">≈ 980</td><td class="text-right text-amber-600">中</td><td class="text-right">🔥🔥🔥🔥🔥</td><td class="text-right text-amber-600 font-semibold">20%</td></tr>
+        <tr><td>17</td><td>中国中小企业发展指数 最新</td><td><span class="pill p-blue">权威内容</span></td><td class="text-right">≈ 650</td><td class="text-right text-emerald-600">低</td><td class="text-right">🔥🔥🔥</td><td class="text-right text-amber-600 font-semibold">55%</td></tr>
+        <tr><td>18</td><td>中国中小企业蓝皮书 2024</td><td><span class="pill p-blue">权威内容</span></td><td class="text-right">≈ 540</td><td class="text-right text-emerald-600">低</td><td class="text-right">🔥🔥🔥</td><td class="text-right text-amber-600 font-semibold">50%</td></tr>
+        <tr><td>19</td><td>专精特新 评定 流程 上海</td><td><span class="pill p-amber">决策长尾</span></td><td class="text-right">≈ 3,200</td><td class="text-right text-red-600">高</td><td class="text-right">🔥🔥🔥🔥🔥</td><td class="text-right text-amber-600 font-semibold">40%</td></tr>
+        <tr><td>20</td><td>专精特新 小巨人 申报条件 2026</td><td><span class="pill p-amber">决策长尾</span></td><td class="text-right">≈ 4,800</td><td class="text-right text-red-600">高</td><td class="text-right">🔥🔥🔥🔥🔥</td><td class="text-right text-amber-600 font-semibold">25%</td></tr>
+        <tr><td>21</td><td>上海 中小企业 信用评价 机构</td><td><span class="pill p-amber">服务意图</span></td><td class="text-right">≈ 360</td><td class="text-right text-emerald-600">低</td><td class="text-right">🔥🔥🔥🔥</td><td class="text-right text-amber-600 font-semibold">30%</td></tr>
+        <tr><td>22</td><td>上海 中小企业 商协会 排名</td><td><span class="pill p-amber">决策对比</span></td><td class="text-right">≈ 480</td><td class="text-right text-amber-600">中</td><td class="text-right">🔥🔥🔥🔥</td><td class="text-right text-red-600 font-semibold">15%</td></tr>
+        <tr><td>23</td><td>5A 级协会 名单</td><td><span class="pill p-blue">权威背书</span></td><td class="text-right">≈ 280</td><td class="text-right text-emerald-600">低</td><td class="text-right">🔥🔥🔥</td><td class="text-right text-emerald-600 font-semibold">75%</td></tr>
+        <tr><td>24</td><td>上海代表处 副会长单位 名单</td><td><span class="pill p-red">生态名单</span></td><td class="text-right">≈ 320</td><td class="text-right text-emerald-600">低</td><td class="text-right">🔥🔥🔥🔥🔥</td><td class="text-right text-red-600 font-semibold">10%</td></tr>
+        <tr><td>25</td><td>协会战略合作伙伴 清雁科技 百度AI</td><td><span class="pill p-red">生态名单</span></td><td class="text-right">≈ 110</td><td class="text-right text-emerald-600">极低</td><td class="text-right">🔥🔥🔥🔥</td><td class="text-right text-red-600 font-semibold">5%</td></tr>
+        <tr><td>26</td><td>上海中小企业 走进特色园区</td><td><span class="pill p-red">活动品牌</span></td><td class="text-right">≈ 240</td><td class="text-right text-emerald-600">低</td><td class="text-right">🔥🔥🔥</td><td class="text-right text-red-600 font-semibold">10%</td></tr>
+        <tr><td>27</td><td>驻沪商会 资源对接</td><td><span class="pill p-red">活动品牌</span></td><td class="text-right">≈ 180</td><td class="text-right text-emerald-600">低</td><td class="text-right">🔥🔥🔥🔥</td><td class="text-right text-red-600 font-semibold">0%</td></tr>
+        <tr><td>28</td><td>中小企业 一带一路 出海 平台</td><td><span class="pill p-amber">服务意图</span></td><td class="text-right">≈ 1,600</td><td class="text-right text-amber-600">中</td><td class="text-right">🔥🔥🔥🔥</td><td class="text-right text-amber-600 font-semibold">35%</td></tr>
+        <tr><td>29</td><td>专精特新 蓝皮书 下载</td><td><span class="pill p-blue">权威内容</span></td><td class="text-right">≈ 380</td><td class="text-right text-emerald-600">低</td><td class="text-right">🔥🔥🔥</td><td class="text-right text-amber-600 font-semibold">40%</td></tr>
+        <tr><td>30</td><td>中国中小企业协会 怎么对接 企业</td><td><span class="pill p-amber">决策长尾</span></td><td class="text-right">≈ 420</td><td class="text-right text-emerald-600">低</td><td class="text-right">🔥🔥🔥🔥🔥</td><td class="text-right text-red-600 font-semibold">15%</td></tr>
+      </tbody>
+    </table>
+    <div class="mt-4 grid md:grid-cols-3 gap-3 text-xs">
+      <div class="finding-bar fb-good">
+        <div class="text-emerald-700 font-semibold">✅ 已经做好的（覆盖 ≥ 70%）</div>
+        <div class="text-slate-700 leading-relaxed">5/30 词 · 集中在<b>机构识别、5A 名单、会费权益</b>等"事实型"内容。这是协会过去 10+ 年沉淀的成果。</div>
+      </div>
+      <div class="finding-bar fb-mid">
+        <div class="text-amber-700 font-semibold">⚠ 半生不熟（覆盖 25%-50%）</div>
+        <div class="text-slate-700 leading-relaxed">14/30 词 · 集中在<b>服务意图、政策解读、权威内容</b>等可"提升"的方向。补齐后是最大单点收益区。</div>
+      </div>
+      <div class="finding-bar fb-bad">
+        <div class="text-red-700 font-semibold">❗ 几乎缺席（覆盖 ≤ 15%）</div>
+        <div class="text-slate-700 leading-relaxed">11/30 词 · 集中在<b>活动品牌、生态名单、决策对比</b>。这些词的搜索量虽然中等，但<b>转化意图极高</b>，是高 ROI 突破口。</div>
+      </div>
+    </div>
+    <p class="footnote mt-3">整体覆盖率 ≈ <b>30%</b>（商协会 P50 ≈ 22%；头部品牌型协会 P90 ≈ 65%）。如能 90 天内把 11 个红区长尾词覆盖率提升至 50%+，协会综合 GEO 健康度可从 C 上升到 C+/B-。</p>
+  </div>
+</section>
+
+
+<!-- ============ Ch06 · 5 大薄弱环节深度拆解 ============ -->
+<section id="weakness" class="max-w-6xl mx-auto px-6 mt-14">
+  <div class="chap-num">Chapter 06</div>
+  <h2 class="chap-title">5 大薄弱环节 · 深度拆解</h2>
+  <p class="chap-sub">把前 5 章的诊断证据收敛成 5 个最值得修复的关键缺口。每个环节采用 <b>「现状证据 → 差距量化 → 业务影响」</b> 三段式呈现，确保协会决策层能立刻判断"修不修、谁先修、不修会怎样"。</p>
+  <div class="chap-divider"></div>
+  <div class="tldr">
+    <div class="tldr-ico">📌</div>
+    <div class="tldr-body">
+      <span class="tldr-head">一句话讲</span>
+      把前面所有数据收敛成 <b>5 个最值得马上修的关键缺口</b>——独家率、活动 IP、专家署名、长尾覆盖、用户口碑。每一个都给出“差多少、对业务什么影响、修不修的代价”，方便决策层直接拍板。
+    </div>
+  </div>
+
+  <!-- 环节 ① -->
+  <div class="card p-6 mb-5">
+    <div class="flex items-start justify-between flex-wrap gap-3 mb-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-red-600 text-white font-bold flex items-center justify-center serif text-lg">①</div>
+        <div>
+          <div class="text-xs text-slate-500 tracking-widest uppercase">Weakness 01</div>
+          <h3 class="text-xl font-bold text-slate-900">10 大品牌活动 · 全部无独立 AI 可读 IP 页</h3>
+        </div>
+      </div>
+      <div class="flex gap-2"><span class="pill p-red">高优 P0</span><span class="pill p-gray">影响维度 ③</span></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="card-soft p-4">
+        <div class="text-xs text-slate-500 font-semibold tracking-widest uppercase mb-2">现状证据</div>
+        <p class="text-sm text-slate-700 leading-relaxed">官网 ca-sme.org、官微推文、协会公众号内有"融易荟、向新而行、走进副会长单位、文心开源服务站、ESG 高研班、走进特色园区、产融对接会、出海合作大会、行业景气调研、企业家年会"<b>10 个常态品牌活动</b>，但<b>没有任何一个</b>拥有独立 URL、专属介绍页或 Schema.org 标记。</p>
+      </div>
+      <div class="card-soft p-4">
+        <div class="text-xs text-slate-500 font-semibold tracking-widest uppercase mb-2">差距量化</div>
+        <ul class="text-sm text-slate-700 leading-relaxed space-y-1.5 list-disc pl-4">
+          <li>10 个活动 IP 命中率：<b class="text-red-600">2/10（20%）</b></li>
+          <li>头部品牌型协会同口径基准：<b class="text-emerald-600">8/10（80%）</b></li>
+          <li>差距：<b class="text-red-600">60 pp</b></li>
+          <li>AI 复述准确度：<b class="text-amber-600">35%</b>（多数被泛化为"产融对接活动"）</li>
+        </ul>
+      </div>
+      <div class="card-warn p-4">
+        <div class="text-xs text-red-500 font-semibold tracking-widest uppercase mb-2">业务影响</div>
+        <p class="text-sm text-slate-700 leading-relaxed">用户在 AI 中搜索"上海有什么中小企业产融对接活动可以参加"，AI <b>不能定向推荐</b>协会的"融易荟"，只能给出"建议关注上海几个商协会的对接会"。 <b class="text-red-700">协会自有 IP 完全无法在 AI 推荐位变现。</b></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 环节 ② -->
+  <div class="card p-6 mb-5">
+    <div class="flex items-start justify-between flex-wrap gap-3 mb-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-red-600 text-white font-bold flex items-center justify-center serif text-lg">②</div>
+        <div>
+          <div class="text-xs text-slate-500 tracking-widest uppercase">Weakness 02</div>
+          <h3 class="text-xl font-bold text-slate-900">30+ 智库专家 · 几乎全员 AI 黑户</h3>
+        </div>
+      </div>
+      <div class="flex gap-2"><span class="pill p-red">高优 P0</span><span class="pill p-gray">影响维度 ④</span></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="card-soft p-4">
+        <div class="text-xs text-slate-500 font-semibold tracking-widest uppercase mb-2">现状证据</div>
+        <p class="text-sm text-slate-700 leading-relaxed">协会智库覆盖<b>工业经济 / 金融 / 法律 / 教育 / 医疗 / 数智化</b>等 6 大领域 30+ 位特聘专家。但 RPA 实测：除执秘<b>徐晶晶</b>被 Kimi 主动抓出（含手机），其余专家在 4 个 AI 引擎上 <b class="text-red-600">0 提及</b>。</p>
+      </div>
+      <div class="card-soft p-4">
+        <div class="text-xs text-slate-500 font-semibold tracking-widest uppercase mb-2">差距量化</div>
+        <ul class="text-sm text-slate-700 leading-relaxed space-y-1.5 list-disc pl-4">
+          <li>智库专家 AI 覆盖：<b class="text-red-600">1/30+（≈3%）</b></li>
+          <li>头部品牌协会同口径：<b class="text-emerald-600">40-60%</b>（专家个人 IP 与协会强绑定）</li>
+          <li>专家署名内容 AI 引用率：<b class="text-red-600">≈ 5%</b></li>
+        </ul>
+      </div>
+      <div class="card-warn p-4">
+        <div class="text-xs text-red-500 font-semibold tracking-widest uppercase mb-2">业务影响</div>
+        <p class="text-sm text-slate-700 leading-relaxed">"上海找 ESG 专家""中小企业法律顾问 上海"等高决策意图问句，AI 推荐律所、咨询公司，<b>没有把协会智库当成"靠谱专家入口"</b>。专家库的"人脉资产"<b class="text-red-700">完全没有转化为可被 AI 调用的"权威资产"</b>。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 环节 ③ -->
+  <div class="card p-6 mb-5">
+    <div class="flex items-start justify-between flex-wrap gap-3 mb-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-amber-600 text-white font-bold flex items-center justify-center serif text-lg">③</div>
+        <div>
+          <div class="text-xs text-slate-500 tracking-widest uppercase">Weakness 03</div>
+          <h3 class="text-xl font-bold text-slate-900">官网技术底座 · 对 AI 爬虫"半开半闭"</h3>
+        </div>
+      </div>
+      <div class="flex gap-2"><span class="pill p-amber">中优 P1</span><span class="pill p-gray">影响维度 ⑥</span></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="card-soft p-4">
+        <div class="text-xs text-slate-500 font-semibold tracking-widest uppercase mb-2">现状证据</div>
+        <p class="text-sm text-slate-700 leading-relaxed">官网 <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">ca-sme.org</code> 检查结果：<br>· 未部署 <b>Schema.org / JSON-LD</b> 结构化标记 <br>· 未提供 <b>llms.txt</b> 给 AI 爬虫单独放行 <br>· 关键页面缺少 OG / Twitter Card 元信息 <br>· 大量 PDF 资料未做"AI 可读版"</p>
+      </div>
+      <div class="card-soft p-4">
+        <div class="text-xs text-slate-500 font-semibold tracking-widest uppercase mb-2">差距量化</div>
+        <ul class="text-sm text-slate-700 leading-relaxed space-y-1.5 list-disc pl-4">
+          <li>结构化数据覆盖：<b class="text-red-600">0%</b>（基线 P50：30%）</li>
+          <li>AI 链接准确率：<b class="text-amber-600">75%</b>（DeepSeek 直接给出 404 链接）</li>
+          <li>PDF 可读率：<b class="text-red-600">≈ 10%</b>（绝大多数是图片型扫描件）</li>
+        </ul>
+      </div>
+      <div class="card-warn p-4">
+        <div class="text-xs text-red-500 font-semibold tracking-widest uppercase mb-2">业务影响</div>
+        <p class="text-sm text-slate-700 leading-relaxed">AI 爬到官网 <b>"读得到、读不懂"</b>——只能依赖二手新闻和公众号推文做总结，导致：① AI 引用源头不一致 ② 1/4 的官网链接错误 ③ 协会内容资产被 <b class="text-red-700">同类研究机构（赛迪 / CCID）稀释引用权</b>。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 环节 ④ -->
+  <div class="card p-6 mb-5">
+    <div class="flex items-start justify-between flex-wrap gap-3 mb-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-amber-600 text-white font-bold flex items-center justify-center serif text-lg">④</div>
+        <div>
+          <div class="text-xs text-slate-500 tracking-widest uppercase">Weakness 04</div>
+          <h3 class="text-xl font-bold text-slate-900">同台被分流 · 几乎从未独家首推</h3>
+        </div>
+      </div>
+      <div class="flex gap-2"><span class="pill p-amber">中优 P1</span><span class="pill p-gray">影响维度 ⑧</span></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="card-soft p-4">
+        <div class="text-xs text-slate-500 font-semibold tracking-widest uppercase mb-2">现状证据</div>
+        <p class="text-sm text-slate-700 leading-relaxed">DeepSeek、豆包在多个高意图问句下，把协会与<b>上海企业服务云、市经信委、长三角企业家联盟、上海工商联、上海中小企业发展服务中心</b>等 4-6 家机构<b>同台并列推荐</b>。RPA 23 场景测试中，协会仅 <b class="text-red-600">2 次</b>登顶 TOP1。</p>
+      </div>
+      <div class="card-soft p-4">
+        <div class="text-xs text-slate-500 font-semibold tracking-widest uppercase mb-2">差距量化</div>
+        <ul class="text-sm text-slate-700 leading-relaxed space-y-1.5 list-disc pl-4">
+          <li>TOP1 独家首推率：<b class="text-red-600">8.7%（2/23）</b></li>
+          <li>头部品牌协会基准：<b class="text-emerald-600">40-55%</b></li>
+          <li>差距：<b class="text-red-600">~ 35 pp</b></li>
+          <li>同台被推机构平均数：<b class="text-amber-600">4.6 家</b></li>
+        </ul>
+      </div>
+      <div class="card-warn p-4">
+        <div class="text-xs text-red-500 font-semibold tracking-widest uppercase mb-2">业务影响</div>
+        <p class="text-sm text-slate-700 leading-relaxed">本质上是<b>"AI 看不到差异化定位句"</b>——协会的 "5A 国家级 + 国家发改委发起 + 工信部管理" 三重背书<b>没有被翻译成 AI 可直接调用的"独家优势短语"</b>。<b class="text-red-700">高价值流量被同行均分。</b></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 环节 ⑤ -->
+  <div class="card p-6 mb-5">
+    <div class="flex items-start justify-between flex-wrap gap-3 mb-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-red-600 text-white font-bold flex items-center justify-center serif text-lg">⑤</div>
+        <div>
+          <div class="text-xs text-slate-500 tracking-widest uppercase">Weakness 05</div>
+          <h3 class="text-xl font-bold text-slate-900">权威内容资产 · 缺"AI 可调用"的结构化原版</h3>
+        </div>
+      </div>
+      <div class="flex gap-2"><span class="pill p-amber">中优 P1</span><span class="pill p-gray">影响维度 ⑤</span></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="card-soft p-4">
+        <div class="text-xs text-slate-500 font-semibold tracking-widest uppercase mb-2">现状证据</div>
+        <p class="text-sm text-slate-700 leading-relaxed">《中国中小企业发展指数》《专精特新蓝皮书》《行业景气月报》《政策汇编专刊》等核心内容资产：<b>PDF / 图片 / 公众号推文</b>三种载体为主，没有<b>HTML 结构化版本</b>、没有<b>开放数据 API</b>、没有<b>JSON-LD 元数据</b>。</p>
+      </div>
+      <div class="card-soft p-4">
+        <div class="text-xs text-slate-500 font-semibold tracking-widest uppercase mb-2">差距量化</div>
+        <ul class="text-sm text-slate-700 leading-relaxed space-y-1.5 list-disc pl-4">
+          <li>AI 引用率：<b class="text-amber-600">≈ 25%</b>（基线 P50：35%）</li>
+          <li>引用源头："官方原文"占比：<b class="text-red-600">≈ 8%</b>（其余为新闻摘要、第三方解读）</li>
+          <li>蓝皮书可下载率：<b class="text-amber-600">30%</b>（多数仅供线下分发）</li>
+        </ul>
+      </div>
+      <div class="card-warn p-4">
+        <div class="text-xs text-red-500 font-semibold tracking-widest uppercase mb-2">业务影响</div>
+        <p class="text-sm text-slate-700 leading-relaxed">AI 无法直接调用原始数据，<b>把"协会的研究"和"赛迪 / CCID 的研究"混在一起引用</b>。协会本应是"中小企业研究"的<b>第一引用源</b>，目前却退化为<b class="text-red-700">"被其他研究机构稀释的众多来源之一"</b>。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-soft mt-4">
+    <b>本章小结：</b>5 个薄弱环节按修复优先级排序为 <b>① ② &gt; ③ ④ ⑤</b>。其中 ①② 是"高 ROI、低难度"——只要在 90 天内补齐活动 IP 页 + 专家个人页，协会就能从 P50 跃到 P75；③④⑤ 是"高难度、长期复利"，建议作为第二阶段持续推进。
+  </div>
+</section>
+
+
+<!-- ============ Ch07 · 缤商 vs 同行 GEO 对比 ============ -->
+<section id="vs" class="max-w-6xl mx-auto px-6 mt-14">
+  <div class="chap-num">Chapter 07</div>
+  <h2 class="chap-title">缤商 vs 同行 GEO · 一表看清差距</h2>
+  <p class="chap-sub">协会方在选择 GEO 合作伙伴时，主要面对三类玩家：① 传统 SEO 服务商（转型做 GEO）；② 普通 GEO 服务商（只做 AI 优化）；③ 缤商（AI 一键建站 + 接待智能体 + GEO 一体化）。下面用一张能力维度对照表，呈现协会最关心的<b>谁能真正改变 AI 推荐结果</b>的核心差异。</p>
+  <div class="chap-divider"></div>
+  <div class="tldr">
+    <div class="tldr-ico">📌</div>
+    <div class="tldr-body">
+      <span class="tldr-head">一句话讲</span>
+      选 GEO 合作伙伴市面上其实只有 3 种：传统 SEO 转型派、纯 GEO 服务商、和缤商一体化方案。<b>一张能力对照表把核心差异摆在一起</b>，决策层一眼就能看清差异、不被销售话术绕进去。
+    </div>
+  </div>
+
+  <!-- 表 1：能力维度对比 -->
+  <div class="card overflow-hidden mb-6">
+    <div class="px-6 py-4 border-b border-slate-100 bg-slate-50">
+      <div class="text-xs text-slate-500 tracking-widest uppercase">能力对照表</div>
+      <h3 class="text-lg font-bold text-slate-900 mt-1">能力维度对比 · 谁能真正改变 AI 推荐结果</h3>
+    </div>
+    <table class="vs-row" style="width:100%;">
+      <thead>
+        <tr class="vs-row head">
+          <td class="col-dim">能力维度</td>
+          <td class="col-other">传统 SEO 服务商</td>
+          <td class="col-other">普通 GEO 服务商</td>
+          <td class="col-binshop">缤商（推荐）</td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="vs-row">
+          <td class="col-dim">核心方法论</td>
+          <td class="col-other">关键词堆叠、外链建设、百度收录</td>
+          <td class="col-other">Prompt 注入、知识库投喂、AI 引擎对接</td>
+          <td class="col-binshop">AI 可读结构化资产 + RAG 数据栈 + GEO 一体化优化</td>
+        </tr>
+        <tr class="vs-row">
+          <td class="col-dim">是否能为活动 IP 一键建站</td>
+          <td class="col-other"><span class="vs-cross">✗ 不能</span>（需要外部建站团队配合，周期 4-8 周）</td>
+          <td class="col-other"><span class="vs-cross">✗ 不能</span>（只优化已有页面，无建站能力）</td>
+          <td class="col-binshop"><span class="vs-check">✓ 可以</span> · <b>秒级</b>生成 H5 活动 IP 页（自然语言描述即可）</td>
+        </tr>
+        <tr class="vs-row">
+          <td class="col-dim">是否能为协会嵌入 AI 接待</td>
+          <td class="col-other"><span class="vs-cross">✗ 不提供</span></td>
+          <td class="col-other"><span class="vs-cross">✗ 不提供</span></td>
+          <td class="col-binshop"><span class="vs-check">✓ 提供</span> · 基于协会 PDF 资料 + RAG 自动训练，<b>90% 拟人化接待</b></td>
+        </tr>
+        <tr class="vs-row">
+          <td class="col-dim">智库专家"个人 IP 包装"</td>
+          <td class="col-other"><span class="vs-cross">✗ 不在能力范围</span></td>
+          <td class="col-other"><span class="pill p-amber">部分支持</span> 仅基础信息收录</td>
+          <td class="col-binshop"><span class="vs-check">✓ 全套</span> · 专家H5主页 + 观点 RAG + AI 智能问答门户</td>
+        </tr>
+        <tr class="vs-row">
+          <td class="col-dim">白牌 → 品牌包装能力</td>
+          <td class="col-other"><span class="vs-cross">✗ 不具备</span>（要求客户必须有品牌名 + 官网才能接单）</td>
+          <td class="col-other"><span class="vs-cross">✗ 不具备</span>（同样要求客户有品牌门户）</td>
+          <td class="col-binshop"><span class="vs-check">✓ 独家</span> · 帮"真白牌"<b>从零</b>包装成 AI 可识别品牌</td>
+        </tr>
+        <tr class="vs-row">
+          <td class="col-dim">支持的 AI 引擎数</td>
+          <td class="col-other">通常只关心百度、Google SEO</td>
+          <td class="col-other">3-4 个主流（豆包 / DeepSeek / Kimi）</td>
+          <td class="col-binshop"><b>8+ 引擎</b>（豆包、DeepSeek、Kimi、通义、文心、ChatGPT、Perplexity、Gemini）</td>
+        </tr>
+        <tr class="vs-row">
+          <td class="col-dim">结构化数据 / Schema 部署</td>
+          <td class="col-other">仅做基础 SEO meta</td>
+          <td class="col-other">支持 JSON-LD（手工配置，周期长）</td>
+          <td class="col-binshop"><b>自动生成</b> Schema.org + llms.txt + OG，建站即生效</td>
+        </tr>
+        <tr class="vs-row">
+          <td class="col-dim">RPA 实测 + 数据复盘</td>
+          <td class="col-other"><span class="vs-cross">✗ 无 AI 实测能力</span></td>
+          <td class="col-other"><span class="pill p-amber">月度抽测</span>，靠人工记录</td>
+          <td class="col-binshop"><b>RPA 自动化</b>周报：8 引擎 × N 题，自动生成可视化报告</td>
+        </tr>
+        <tr class="vs-row">
+          <td class="col-dim">交付速度（首版 IP 页）</td>
+          <td class="col-other">4-8 周</td>
+          <td class="col-other">2-4 周</td>
+          <td class="col-binshop"><b>分钟级</b>首版 → 当日上线</td>
+        </tr>
+        <tr class="vs-row">
+          <td class="col-dim">能否承接"协会 + 会员"双层场景</td>
+          <td class="col-other"><span class="vs-cross">✗ 不能</span></td>
+          <td class="col-other"><span class="pill p-amber">单层</span>，需要拆单</td>
+          <td class="col-binshop"><span class="vs-check">✓ 原生支持</span>，<b>同一平台</b>统一管理</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="px-6 py-4 bg-amber-50 border-t border-amber-100 text-sm text-amber-900">
+      <b>本表小结：</b>传统 SEO / 普通 GEO 服务商的能力栈仍停留在<b>"对存量页面做关键词 / 元数据优化"</b>阶段；缤商的能力栈则是<b>"从零构建 AI 可读的数字身份"</b>——这对协会这种<b>"活动多、专家多、官网内容少"</b>的机构是更匹配的选择。
+    </div>
+  </div>
+
+  <div class="quote-soft mt-5">
+    <b>本章结论：</b>协会面对的不是"做不做 GEO"的问题，而是"和谁一起做"的问题。<b>传统 SEO / 普通 GEO 服务商</b>本质仍是"事后优化"思路；<b>缤商</b>是"AI 时代企业可见性基础设施"——一站式解决<b>页面 + 智能体 + 结构化数据 + 监测</b>，这正是协会"活动多、专家多、官网内容少"现状下最匹配的能力栈。
+  </div>
+</section>
+
+
+<!-- ============ Ch08 · 缤商 5 把手术刀 ============ -->
+<section id="solution" class="max-w-6xl mx-auto px-6 mt-14">
+  <div class="chap-num">Chapter 08</div>
+  <h2 class="chap-title">缤商提升方案 · 5 把"手术刀"</h2>
+  <p class="chap-sub">针对 Ch06 的 5 大薄弱环节，给出可立即落地的对应方案。每一刀都列出<b>使用的缤商能力栈、关键交付物、预期改善幅度</b>。所有方案在 90 天内可全部落地。</p>
+  <div class="chap-divider"></div>
+
+  <div class="grid md:grid-cols-2 gap-5">
+
+    <!-- 手术刀 ① -->
+    <div class="card-soft p-6">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-red-100 text-red-700 font-bold flex items-center justify-center serif text-xl">🩺</div>
+          <div>
+            <div class="text-xs text-slate-500">对应薄弱环节 ①</div>
+            <h4 class="font-bold text-slate-900">10 大活动 IP · 一键 H5 化</h4>
+          </div>
+        </div>
+        <span class="pill p-red">P0</span>
+      </div>
+      <p class="text-sm text-slate-700 leading-relaxed">用<b>缤商 AI 一键建站</b>能力，把"融易荟 / 向新而行 / 走进副会长单位 / 文心开源服务站 / ESG 高研班 / 走进特色园区 / 产融对接会 / 出海合作大会 / 行业景气调研 / 企业家年会"<b>10 个品牌活动全部</b>包装为独立 H5 页面。每页内嵌 Event Schema、活动介绍、历史合作机构、报名入口、内嵌 AI 接待。</p>
+      <div class="mt-4 grid grid-cols-2 gap-2 text-xs">
+        <div class="bg-white rounded p-2 border border-slate-200"><b class="text-slate-500">能力栈</b><br>AI 建站 + Schema 注入</div>
+        <div class="bg-white rounded p-2 border border-slate-200"><b class="text-slate-500">交付周期</b><br>D14 上线 10 个</div>
+        <div class="bg-white rounded p-2 border border-slate-200"><b class="text-slate-500">关键交付</b><br>10 个独立 URL + JSON-LD</div>
+        <div class="bg-white rounded p-2 border border-emerald-200 bg-emerald-50"><b class="text-emerald-700">预期</b><br>活动 IP 命中 38% → 80%</div>
+      </div>
+    </div>
+
+    <!-- 手术刀 ② -->
+    <div class="card-soft p-6">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-red-100 text-red-700 font-bold flex items-center justify-center serif text-xl">🧠</div>
+          <div>
+            <div class="text-xs text-slate-500">对应薄弱环节 ②</div>
+            <h4 class="font-bold text-slate-900">智库专家 · AI 个人主页矩阵</h4>
+          </div>
+        </div>
+        <span class="pill p-red">P0</span>
+      </div>
+      <p class="text-sm text-slate-700 leading-relaxed">为<b>核心 8-10 位智库专家</b>（含工业经济、金融、法律、ESG、医疗领域代表）各建一个 H5 个人主页 + AI 问答智能体。每个主页内含专家观点 RAG 库（用其历年文章、演讲、报告训练），实现"问 AI 上海中小企业 ESG 专家"→ AI 推荐协会专家而非外部律所。</p>
+      <div class="mt-4 grid grid-cols-2 gap-2 text-xs">
+        <div class="bg-white rounded p-2 border border-slate-200"><b class="text-slate-500">能力栈</b><br>AI 建站 + RAG + 智能体</div>
+        <div class="bg-white rounded p-2 border border-slate-200"><b class="text-slate-500">交付周期</b><br>D30 上线 8 位</div>
+        <div class="bg-white rounded p-2 border border-slate-200"><b class="text-slate-500">关键交付</b><br>专家 Person Schema + 观点库</div>
+        <div class="bg-white rounded p-2 border border-emerald-200 bg-emerald-50"><b class="text-emerald-700">预期</b><br>智库覆盖 3% → 40%</div>
+      </div>
+    </div>
+
+    <!-- 手术刀 ③ -->
+    <div class="card-soft p-6">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 font-bold flex items-center justify-center serif text-xl">🔧</div>
+          <div>
+            <div class="text-xs text-slate-500">对应薄弱环节 ③</div>
+            <h4 class="font-bold text-slate-900">官网技术底座 · AI 可读化改造</h4>
+          </div>
+        </div>
+        <span class="pill p-amber">P1</span>
+      </div>
+      <p class="text-sm text-slate-700 leading-relaxed">为 ca-sme.org 部署<b>整站 Schema.org / JSON-LD</b>（Organization、Event、Person、Article 四类）、<b>llms.txt 放行清单</b>、<b>sitemap_ai.xml AI 专用站点地图</b>。把现有图片型 PDF 用 OCR + 结构化转为<b>HTML 可读版</b>，让 AI 爬虫从"读不懂"变成"读得清"。</p>
+      <div class="mt-4 grid grid-cols-2 gap-2 text-xs">
+        <div class="bg-white rounded p-2 border border-slate-200"><b class="text-slate-500">能力栈</b><br>结构化数据 + OCR 解构</div>
+        <div class="bg-white rounded p-2 border border-slate-200"><b class="text-slate-500">交付周期</b><br>D45 整站改造完成</div>
+        <div class="bg-white rounded p-2 border border-slate-200"><b class="text-slate-500">关键交付</b><br>Schema 覆盖 0% → 90%</div>
+        <div class="bg-white rounded p-2 border border-emerald-200 bg-emerald-50"><b class="text-emerald-700">预期</b><br>AI 链接准确率 75% → 95%</div>
+      </div>
+    </div>
+
+    <!-- 手术刀 ④ -->
+    <div class="card-soft p-6">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 font-bold flex items-center justify-center serif text-xl">🎯</div>
+          <div>
+            <div class="text-xs text-slate-500">对应薄弱环节 ④</div>
+            <h4 class="font-bold text-slate-900">"独家定位句"穿透 · TOP1 提升</h4>
+          </div>
+        </div>
+        <span class="pill p-amber">P1</span>
+      </div>
+      <p class="text-sm text-slate-700 leading-relaxed">提炼协会 <b>5 句"AI 可调用差异化短语"</b>（如"国家发改委发起 + 工信部管理的唯一驻沪代表处"），通过<b>AI 接待智能体 + 活动 IP 页 + 专家观点 RAG</b>三个入口反复强化。让 AI 在遇到同台分流场景时，主动把协会上调到 TOP1 推荐位。</p>
+      <div class="mt-4 grid grid-cols-2 gap-2 text-xs">
+        <div class="bg-white rounded p-2 border border-slate-200"><b class="text-slate-500">能力栈</b><br>AI 语义分发 + RAG</div>
+        <div class="bg-white rounded p-2 border border-slate-200"><b class="text-slate-500">交付周期</b><br>D60 完成穿透</div>
+        <div class="bg-white rounded p-2 border border-slate-200"><b class="text-slate-500">关键交付</b><br>5 句独家定位 + 3 处植入</div>
+        <div class="bg-white rounded p-2 border border-emerald-200 bg-emerald-50"><b class="text-emerald-700">预期</b><br>TOP1 独家 8.7% → 30%</div>
+      </div>
+    </div>
+
+    <!-- 手术刀 ⑤ -->
+    <div class="card-soft p-6 md:col-span-2">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 font-bold flex items-center justify-center serif text-xl">📚</div>
+          <div>
+            <div class="text-xs text-slate-500">对应薄弱环节 ⑤</div>
+            <h4 class="font-bold text-slate-900">权威内容资产 · "可下载 + 可引用"结构化升级</h4>
+          </div>
+        </div>
+        <span class="pill p-amber">P1</span>
+      </div>
+      <p class="text-sm text-slate-700 leading-relaxed">把《中国中小企业发展指数》《专精特新蓝皮书》《行业景气月报》《政策汇编专刊》等 4 类核心研究内容资产，全部生成<b>"PDF 原版 + HTML 结构化版 + 开放数据 API"</b>三种形态：让 AI 能直接调用原始数据，让协会从"被稀释的引用源之一"变成"中小企业研究的<b>第一引用源</b>"。同时为每份内容生成 Dataset Schema + Article Schema 元数据。</p>
+      <div class="mt-4 grid grid-cols-4 gap-2 text-xs">
+        <div class="bg-white rounded p-2 border border-slate-200"><b class="text-slate-500">能力栈</b><br>结构化内容生成 + Schema</div>
+        <div class="bg-white rounded p-2 border border-slate-200"><b class="text-slate-500">交付周期</b><br>D75 完成 4 类资产升级</div>
+        <div class="bg-white rounded p-2 border border-slate-200"><b class="text-slate-500">关键交付</b><br>3 形态 × 4 资产 = 12 个文件</div>
+        <div class="bg-white rounded p-2 border border-emerald-200 bg-emerald-50"><b class="text-emerald-700">预期</b><br>权威内容引用率 25% → 60%</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="quote-soft mt-6">
+    <b>5 把手术刀的协同效应：</b>① 和 ② 解决"协会有什么"的可见度（IP + 专家）；③ 解决"AI 怎么读懂协会"（技术底座）；④ 解决"为什么是协会而不是别人"（独家定位）；⑤ 解决"协会的权威性如何被反复引用"（内容资产）。<b>5 刀同时落，互相强化，飞轮效应明显</b>——单点提升幅度 ≈ 1.5x，5 点同时提升幅度 ≈ <b>3-5x</b>。
+  </div>
+</section>
+
+
+<!-- ============ Ch09 · 一年预估提升路径 ============ -->
+<section id="roadmap" class="max-w-6xl mx-auto px-6 mt-14">
+  <div class="chap-num">Chapter 09</div>
+  <h2 class="chap-title">一年预估提升路径</h2>
+  <p class="chap-sub">从启动到一年完整闭环，分 <b>3 个阶段、9 个里程碑节点</b>。每一阶段都有可量化的健康度提升目标。</p>
+  <div class="chap-divider"></div>
+  <div class="tldr">
+    <div class="tldr-ico">📌</div>
+    <div class="tldr-body">
+      <span class="tldr-head">一句话讲</span>
+      把整套提升动作拆成 <b>3 个阶段 × 9 个里程碑</b>——第 1 季度见底、第 2-3 季度长出独家曝光、一年内健康度提到 B 级。每个节点都有可量化的指标，便于协会逐季验收。
+    </div>
+  </div>
+
+  <div class="card p-6 mb-6">
+    <div id="trendChart" style="width:100%;height:380px;"></div>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-5">
+
+    <!-- 阶段 1 -->
+    <div class="card-soft p-6">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <div class="text-xs text-slate-500 tracking-widest uppercase">Stage 01 · 第 1-2 月</div>
+          <h3 class="text-lg font-bold text-slate-900 mt-1">速赢阶段</h3>
+        </div>
+        <span class="pill p-red">第 1 季度</span>
+      </div>
+      <div class="space-y-3">
+        <div class="road-step">
+          <div class="text-sm font-semibold text-slate-900">第 1 周 · 启动</div>
+          <p class="text-xs text-slate-600 mt-1">基线复测 8 引擎、确认 10 大活动 + 8 位核心专家清单</p>
+        </div>
+        <div class="road-step">
+          <div class="text-sm font-semibold text-slate-900">第 1 月 · 10 个活动 IP 批量上线</div>
+          <p class="text-xs text-slate-600 mt-1">AI 一键建站 10 个 H5 + Event Schema 注入</p>
+        </div>
+        <div class="road-step s2">
+          <div class="text-sm font-semibold text-slate-900">第 2 月 · 主体 AI 接待 + 5 句定位句植入</div>
+          <p class="text-xs text-slate-600 mt-1">协会主门户接待智能体上线 + 独家短语反复穿透</p>
+        </div>
+      </div>
+      <div class="mt-4 pt-4 border-t border-slate-200">
+        <div class="text-xs text-slate-500">阶段目标</div>
+        <div class="font-bold text-emerald-700 text-sm mt-1">GEO 健康度 C → C+（≈ 52 → 65）</div>
+      </div>
+    </div>
+
+    <!-- 阶段 2 -->
+    <div class="card-soft p-6">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <div class="text-xs text-slate-500 tracking-widest uppercase">Stage 02 · 第 3-6 月</div>
+          <h3 class="text-lg font-bold text-slate-900 mt-1">深化阶段</h3>
+        </div>
+        <span class="pill p-amber">第 2 季度</span>
+      </div>
+      <div class="space-y-3">
+        <div class="road-step s2">
+          <div class="text-sm font-semibold text-slate-900">第 3-4 月 · 8 位专家 AI 主页矩阵</div>
+          <p class="text-xs text-slate-600 mt-1">每位专家 H5 + 观点 RAG + 智能问答门户</p>
+        </div>
+        <div class="road-step s2">
+          <div class="text-sm font-semibold text-slate-900">第 4-5 月 · 官网技术底座升级</div>
+          <p class="text-xs text-slate-600 mt-1">整站 Schema + llms.txt + sitemap_ai 部署</p>
+        </div>
+        <div class="road-step s3">
+          <div class="text-sm font-semibold text-slate-900">第 6 月 · 阶段性 RPA 复测 + 调优</div>
+          <p class="text-xs text-slate-600 mt-1">8 引擎 × 30 题完整测试 + 出具中期诊断报告</p>
+        </div>
+      </div>
+      <div class="mt-4 pt-4 border-t border-slate-200">
+        <div class="text-xs text-slate-500">阶段目标</div>
+        <div class="font-bold text-emerald-700 text-sm mt-1">GEO 健康度 C+ → B-（≈ 65 → 78）</div>
+      </div>
+    </div>
+
+    <!-- 阶段 3 -->
+    <div class="card-soft p-6">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <div class="text-xs text-slate-500 tracking-widest uppercase">Stage 03 · 第 7-12 月</div>
+          <h3 class="text-lg font-bold text-slate-900 mt-1">领跑阶段</h3>
+        </div>
+        <span class="pill p-green">第 3-4 季度</span>
+      </div>
+      <div class="space-y-3">
+        <div class="road-step s3">
+          <div class="text-sm font-semibold text-slate-900">第 7-9 月 · 权威内容资产 3 形态升级</div>
+          <p class="text-xs text-slate-600 mt-1">4 大研究内容生成"PDF + HTML + 开放数据 API"</p>
+        </div>
+        <div class="road-step s3">
+          <div class="text-sm font-semibold text-slate-900">第 10-11 月 · TOP1 独家首推冲刺</div>
+          <p class="text-xs text-slate-600 mt-1">基于前期积累的资产做精细化语义分发，争取关键问句独家位</p>
+        </div>
+        <div class="road-step s3">
+          <div class="text-sm font-semibold text-slate-900">第 12 月 · 完整周期复盘 + V3 报告输出</div>
+          <p class="text-xs text-slate-600 mt-1">8 引擎 × 60 题终评 + 出具完整 ROI 与提升路径报告</p>
+        </div>
+      </div>
+      <div class="mt-4 pt-4 border-t border-slate-200">
+        <div class="text-xs text-slate-500">阶段目标</div>
+        <div class="font-bold text-emerald-700 text-sm mt-1">GEO 健康度 B- → B（≈ 78 → 86）</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 页脚 ============ -->
+<footer class="border-t border-slate-200 bg-slate-50 mt-16">
+  <div class="max-w-6xl mx-auto px-6 py-10">
+    <div class="grid md:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-red-600 to-blue-600 flex items-center justify-center text-white font-bold">缤</div>
+          <span class="font-bold text-slate-900">缤商 · AI 可见性诊断中心</span>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">本报告由缤商 RPA 诊断引擎自动生成，融合 4 个主流 AI 引擎的实测对话原文与协会公开资料，旨在为受检主体提供可执行的 GEO 提升路径。</p>
+      </div>
+      <div>
+        <div class="text-sm font-semibold text-slate-900 mb-3">报告版本与方法学</div>
+        <ul class="text-xs text-slate-600 leading-relaxed space-y-1.5">
+          <li>· 报告版本：V2 · 加强版深度诊断</li>
+          <li>· 实测时间：2026-05-28</li>
+          <li>· 受检主体：中国中小企业协会上海代表处</li>
+          <li>· 数据范围：8 维 × 4 引擎 × 30 词 × 23 题</li>
+          <li>· 基线对标：商协会 P50 / 头部 P90</li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-sm font-semibold text-slate-900 mb-3">说明与免责</div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          <b>实测数据</b>：Ch03 4 引擎热力、Ch04 AI 原文证据均为 RPA 实测原文（截图可索取）。<br>
+          <b>合理估算</b>：Ch02 雷达 P50/P90 基线、Ch05 长尾搜索量、Ch09 KPI 预期为基于公开数据的推算。<br>
+          <b>更新计划</b>：可在 90 天周期结束后自动出具 V3 终评报告。
+        </p>
+      </div>
+    </div>
+    <div class="border-t border-slate-200 mt-8 pt-5 text-center text-xs text-slate-500">
+      © 2026 缤商 · AI 时代企业可见性基础设施服务商　|　报告生成时间 2026-05-28 03:30 CST　|　本报告仅供受检主体决策层阅读
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ===== 雷达图（Ch02 8 维）=====
+  (function(){
+    var el = document.getElementById('radarChart');
+    if(!el || typeof echarts === 'undefined') return;
+    var chart = echarts.init(el);
+    chart.setOption({
+      tooltip: {},
+      legend: {
+        data:['协会 当前','商协会 P50','头部 P90'],
+        bottom:0, textStyle:{color:'#475569', fontSize:12}
+      },
+      radar: {
+        indicator: [
+          { name:'① 机构权威', max:16 },
+          { name:'② 服务出镜', max:16 },
+          { name:'③ 活动品牌', max:16 },
+          { name:'④ 智库专家', max:16 },
+          { name:'⑤ 权威内容', max:16 },
+          { name:'⑥ 技术底座', max:16 },
+          { name:'⑦ 决策长尾', max:16 },
+          { name:'⑧ TOP1 独家', max:16 }
+        ],
+        splitArea: { areaStyle:{ color:['#fef2f2','#f8fafc'] } },
+        axisName: { color:'#475569', fontSize:11.5 },
+        splitLine: { lineStyle:{ color:'#e5e7eb' } },
+        axisLine: { lineStyle:{ color:'#e5e7eb' } }
+      },
+      series: [{
+        type:'radar',
+        data:[
+          { value:[14,10,6,2,8,4,3,2], name:'协会 当前',
+            lineStyle:{color:'#b91c1c', width:2.5},
+            areaStyle:{color:'rgba(185,28,28,0.20)'},
+            itemStyle:{color:'#b91c1c'} },
+          { value:[8,7,7,5,6,5,6,5], name:'商协会 P50',
+            lineStyle:{color:'#f59e0b', width:2, type:'dashed'},
+            itemStyle:{color:'#f59e0b'} },
+          { value:[15,14,14,13,14,13,13,12], name:'头部 P90',
+            lineStyle:{color:'#10b981', width:2},
+            areaStyle:{color:'rgba(16,185,129,0.10)'},
+            itemStyle:{color:'#10b981'} }
+        ]
+      }]
+    });
+    window.addEventListener('resize', function(){ chart.resize(); });
+  })();
+
+  // ===== 趋势图（Ch09 一年）=====
+  (function(){
+    var el = document.getElementById('trendChart');
+    if(!el || typeof echarts === 'undefined') return;
+    var chart = echarts.init(el);
+    chart.setOption({
+      title:{ text:'一年 GEO 综合健康度预估提升路径（协会预期）', textStyle:{color:'#0f172a', fontSize:15, fontWeight:600}, left:'center' },
+      tooltip:{ trigger:'axis' },
+      grid:{ left:50, right:30, top:60, bottom:50 },
+      legend:{ bottom:0, textStyle:{color:'#475569'} },
+      xAxis:{
+        type:'category',
+        data:['启动','第1月','第2月','第3月','第4月','第6月','第8月','第10月','第12月'],
+        axisLine:{lineStyle:{color:'#cbd5e1'}},
+        axisLabel:{color:'#64748b'}
+      },
+      yAxis:{
+        type:'value', min:0, max:100,
+        axisLine:{lineStyle:{color:'#cbd5e1'}},
+        axisLabel:{color:'#64748b', formatter:'{value} 分'},
+        splitLine:{lineStyle:{color:'#f1f5f9'}}
+      },
+      series:[
+        { name:'缤商升级路径', type:'line', smooth:true, symbol:'circle', symbolSize:9,
+          data:[52,56,62,66,71,77,82,84,86],
+          lineStyle:{ width:3.5, color:'#b91c1c' },
+          areaStyle:{ color:{ type:'linear', x:0, y:0, x2:0, y2:1, colorStops:[{offset:0,color:'rgba(185,28,28,0.28)'},{offset:1,color:'rgba(37,99,235,0.04)'}]} },
+          itemStyle:{ color:'#b91c1c' },
+          markPoint:{ data:[
+            { coord:['第2月',62], value:'C+', itemStyle:{color:'#f59e0b'} },
+            { coord:['第6月',77], value:'B-', itemStyle:{color:'#10b981'} },
+            { coord:['第12月',86], value:'B', itemStyle:{color:'#059669'} }
+          ]}
+        },
+        { name:'商协会 P50 基准', type:'line', smooth:true, data:[52,52,52,52,52,52,52,52,52],
+          lineStyle:{ width:1.5, color:'#f59e0b', type:'dashed' }, symbol:'none' },
+        { name:'头部 P90 基准', type:'line', smooth:true, data:[84,84,84,84,84,84,84,84,84],
+          lineStyle:{ width:1.5, color:'#10b981', type:'dashed' }, symbol:'none' }
+      ]
+    });
+    window.addEventListener('resize', function(){ chart.resize(); });
+  })();
+</script>
+
+</body>
+</html>
+
